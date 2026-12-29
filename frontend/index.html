@@ -1,0 +1,3791 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Запись на физкультуру | НГТУ НЭТИ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        @font-face {
+            font-family: 'Stem';
+            src: url('https://login2.nstu.ru/resources/6gf5v/login/nstu-main/fonts/StemRegular.woff2') format('woff2'),
+                 url('https://login2.nstu.ru/resources/6gf5v/login/nstu-main/fonts/StemRegular.woff') format('woff');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Stem';
+            src: url('https://login2.nstu.ru/resources/6gf5v/login/nstu-main/fonts/StemMedium.woff2') format('woff2'),
+                 url('https://login2.nstu.ru/resources/6gf5v/login/nstu-main/fonts/StemMedium.woff') format('woff');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        :root {
+            --bg-page: #f4f5f7;
+            --bg-card: #ffffff;
+            --bg-inner: #f8fafc;
+            --accent-green: #00b956;
+            --accent-green-hover: #009e49;
+            --accent-red: #e52c43;
+            --text-main: #111111;
+            --text-sub: #555555;
+            --border-color: #e4e4e7;
+            --disabled-bg: #d5d5d5;
+            --disabled-text: #8c8c8c;
+            --btn-map-bg: rgba(0, 0, 0, 0.04);
+            --btn-map-bg-hover: rgba(0, 0, 0, 0.08);
+        }
+
+        [data-theme="dark"] {
+            --bg-page: #0f1115;
+            --bg-card: #181a20;
+            --bg-inner: #21242c;
+            --accent-green: #00b956;
+            --accent-green-hover: #00e676;
+            --accent-red: #ef5350;
+            --text-main: #f4f4f5;
+            --text-sub: #9aa0a6;
+            --border-color: #27272a;
+            --disabled-bg: #2a2d35;
+            --disabled-text: #52525b;
+            --btn-map-bg: rgba(255, 255, 255, 0.06);
+            --btn-map-bg-hover: rgba(255, 255, 255, 0.12);
+        }
+
+        [data-theme="dark"] body,
+        [data-theme="dark"] .page-container {
+            background-color: var(--bg-page) !important;
+            color: var(--text-main);
+        }
+
+        [data-theme="dark"] footer,
+        [data-theme="dark"] .footer-container {
+            background-color: var(--bg-card) !important;
+            color: var(--text-sub);
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background-color: #f4f5f7;
+            color: var(--text-main);
+            padding-bottom: 0;
+            -webkit-font-smoothing: antialiased;
+            min-width: 100%;
+            min-height: 100vh;
+        }
+
+        main,
+        .main-content {
+            flex: 1 0 auto;
+        }
+
+        .teacher-link {
+            color: rgb(0, 204, 115) !important;
+            text-decoration: underline;
+            text-decoration-color: rgba(0, 204, 115, 0.4);
+            --Link-underlineColor: rgba(0, 204, 115, 0.4);
+            transition: opacity 0.2s ease;
+        }
+
+        .teacher-link:hover {
+            opacity: 0.8;
+        }
+
+        .site-header {
+            background: var(--bg-card);
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 28px;
+            width: 100%;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .icon-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            height: 36px;
+            padding: 0 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 500;
+            gap: 6px;
+        }
+
+        .icon-btn:hover {
+            background: var(--btn-map-bg);
+        }
+
+        .lang-dropdown-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .flag-icon {
+            width: 20px;
+            height: 14px;
+            border-radius: 2px;
+            object-fit: cover;
+            box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+            flex-shrink: 0;
+        }
+
+        .lang-menu {
+            position: absolute;
+            top: calc(100% + 6px);
+            right: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+            z-index: 1000;
+            min-width: 160px;
+            padding: 6px 0;
+        }
+
+        .lang-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 14px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-main);
+            transition: background-color 0.15s ease;
+        }
+
+        .lang-item:hover {
+            background-color: var(--bg-inner);
+        }
+
+        .lang-item.active {
+            font-weight: 700;
+            background-color: rgba(0, 185, 86, 0.08);
+            color: var(--accent-green);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 6px 10px;
+            border-radius: 8px;
+            transition: background-color 0.15s ease;
+        }
+
+        .user-profile:hover {
+            background-color: var(--btn-map-bg);
+        }
+
+        .user-profile-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            line-height: 1.2;
+        }
+
+        .user-name {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .user-role {
+            font-size: 12px;
+            color: var(--text-sub);
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #e4e4e7;
+            color: #52525b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .user-menu {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+            z-index: 1000;
+            min-width: 240px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .user-menu-info {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .user-menu-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .user-menu-status {
+            font-size: 12px;
+            color: var(--text-sub);
+        }
+
+        .user-menu-divider {
+            height: 1px;
+            background-color: var(--border-color);
+            margin: 2px 0;
+        }
+
+        .user-menu-logout {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            border: none;
+            color: var(--accent-red);
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.15s ease;
+        }
+
+        .user-menu-logout:hover {
+            background-color: rgba(229, 44, 67, 0.08);
+        }
+
+        .page-container {
+            width: 100%;
+            max-width: 1560px;
+            min-width: 0;
+            margin: 0 auto;
+            padding: 0 30px 32px;
+        }
+
+        .top-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .page-title {
+            margin: 0 0 6px 0;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .health-group {
+            color: var(--text-sub);
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        .deadline-badge {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: var(--text-sub);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+        }
+
+        .deadline-badge-date {
+            color: #000000;
+            font-weight: 700;
+        }
+
+        [data-theme="dark"] .deadline-badge-date {
+            color: #ffffff;
+        }
+
+        .main-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 36px 40px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+        }
+
+        .step-section {
+            margin-bottom: 36px;
+        }
+
+        .step-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+        }
+
+        .step-subtitle {
+            font-size: 14px;
+            color: var(--text-sub);
+            margin-bottom: 16px;
+        }
+
+        .step-subtitle.error {
+            color: var(--accent-red);
+        }
+
+        .price-category {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-sub);
+            margin: 16px 0 12px 0;
+        }
+
+        .radio-grid {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 16px 28px;
+            width: 100%;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            cursor: pointer;
+            user-select: none;
+            flex: 0 0 auto;
+            min-width: 160px;
+        }
+
+        .radio-item input[type="radio"] {
+            display: none;
+        }
+
+        .custom-radio {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #a1a1aa;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1px;
+            flex-shrink: 0;
+            box-sizing: border-box;
+            pointer-events: none;
+        }
+
+        .radio-item input[type="radio"]:checked+.custom-radio,
+        .slot-radio-item input[type="radio"]:checked+.custom-radio {
+            border-color: var(--accent-green);
+        }
+
+        .radio-item input[type="radio"]:checked+.custom-radio::after,
+        .slot-radio-item input[type="radio"]:checked+.custom-radio::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: var(--accent-green);
+            border-radius: 50%;
+        }
+
+        .radio-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .radio-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .radio-link {
+            font-size: 13px;
+            color: var(--accent-green);
+            text-decoration: none;
+            margin-top: 2px;
+        }
+
+        .radio-link:hover {
+            text-decoration: underline;
+        }
+
+        .disclaimer-text {
+            font-size: 13px;
+            color: var(--text-main);
+            line-height: 1.5;
+            margin-top: 24px;
+        }
+
+        .days-grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .days-grid .radio-item {
+            min-width: auto;
+        }
+
+        .teachers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 24px;
+            margin-top: 16px;
+        }
+
+        .teacher-column {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-inner);
+            padding: 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        .teacher-profile-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .teacher-avatar-sm {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #e4e4e7;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .teacher-avatar-sm:hover {
+            opacity: 0.85;
+        }
+
+        .teacher-name-sm {
+            font-weight: 700;
+            font-size: 13px;
+            line-height: 1.2;
+            color: var(--text-main);
+        }
+
+        .teacher-post-sm {
+            font-size: 11px;
+            color: var(--text-sub);
+            margin-top: 2px;
+        }
+
+        .slot-radio-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .slot-radio-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            cursor: pointer;
+            user-select: none;
+            padding: 6px;
+            border-radius: 6px;
+        }
+
+        .slot-radio-item:hover {
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        .slot-radio-item input[type="radio"] {
+            display: none;
+        }
+
+        .slot-info-box {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.3;
+            pointer-events: none;
+        }
+
+        .slot-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .slot-places {
+            font-size: 12px;
+            color: var(--text-sub);
+        }
+
+        .action-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 20px 24px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .btn-submit {
+            background: var(--accent-green);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            min-width: 130px;
+        }
+
+        .btn-submit:disabled {
+            background: var(--disabled-bg);
+            color: var(--disabled-text);
+            cursor: not-allowed;
+        }
+
+        .btn-cancel {
+            background: var(--accent-red);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .success-tag {
+            display: inline-block;
+            background: rgba(0, 185, 86, 0.12);
+            color: var(--accent-green);
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .success-day {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0 0 6px 0;
+        }
+
+        .success-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+            font-size: 14px;
+            color: var(--text-sub);
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .teacher-box {
+            background: var(--bg-inner);
+            border-radius: 10px;
+            padding: 18px;
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .teacher-info {
+            min-width: 0;
+            flex: 1;
+            word-break: break-word;
+        }
+
+        .teacher-photo {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            object-fit: cover;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .teacher-photo:hover {
+            opacity: 0.85;
+        }
+
+        .btn-how-to-get {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--btn-map-bg);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-main);
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+
+        .btn-how-to-get:hover {
+            background: var(--btn-map-bg-hover);
+        }
+
+        .teacher-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            cursor: pointer;
+            object-fit: cover;
+            transition: opacity 0.2s;
+        }
+
+        .teacher-avatar:hover {
+            opacity: 0.85;
+        }
+
+        .green-link {
+            color: #00b956;
+            text-decoration: none;
+        }
+
+        .green-link:hover {
+            text-decoration: underline;
+        }
+
+        .avatar-modal-img {
+            max-width: 80vw;
+            max-height: 80vh;
+            border-radius: 4px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .collapsible-content.text-collapsed {
+            max-height: 52px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .toggle-btn {
+            background: none;
+            border: none;
+            padding: 8px 0;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .modal-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 32px 28px 24px;
+            max-width: 580px;
+            width: 90%;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        #info-modal .modal-card {
+            max-width: 850px;
+        }
+
+        .modal-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin: 0 0 12px 0;
+            color: var(--text-main);
+        }
+
+        .modal-text {
+            font-size: 15px;
+            color: var(--text-sub);
+            margin-bottom: 28px;
+            line-height: 1.5;
+        }
+
+        .modal-text p {
+            margin: 0 0 10px 0;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            border: none;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 48px;
+            box-sizing: border-box;
+        }
+
+        .btn-secondary {
+            background: var(--bg-inner, #f4f5f7);
+            color: var(--text-main, #111111);
+        }
+
+        .btn-secondary:hover {
+            background: #e4e4e7;
+        }
+
+        .btn-danger {
+            background: var(--accent-red, #e52c43);
+            color: #ffffff;
+        }
+
+        .btn-danger:hover {
+            opacity: 0.9;
+        }
+
+        .btn-modal-cancel {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .btn-modal-confirm {
+            background: var(--accent-green);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        #loader {
+            text-align: center;
+            padding: 60px;
+            color: var(--text-sub);
+            font-size: 15px;
+        }
+
+        .user-profile-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: rgba(0, 185, 86, 0.08);
+            border-radius: 8px;
+            padding: 10px 12px;
+        }
+
+        .user-profile-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-profile-name {
+            font-weight: 600;
+            font-size: 14px;
+            color: #111827;
+        }
+
+        .user-profile-role {
+            font-size: 12px;
+            color: #6B7280;
+            margin-top: 2px;
+        }
+
+                .app-footer {
+            width: 100%;
+            margin-top: auto;
+            flex-shrink: 0;
+            font-family: 'Stem', 'Golos Text', 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: #939393;
+            font-size: 0.875rem;
+            line-height: 1.66;
+            background: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iOTYwIiBoZWlnaHQ9IjE3NiIgdmlld0JveD0iMCAwIDk2MCAxNzYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+DQo8cGF0aCBkPSJNMCAwSDk2MFYxNzZIMFYwWiIgZmlsbD0iI0U2RTZFNiIvPg0KPHBhdGggZD0iTTgwOC4wNzkgMEg5NjBWMTc2SDgwOC4wNzlWMFoiIGZpbGw9InVybCgjcGFpbnQwX2xpbmVhcl8zMzE0XzM0MzgyKSIvPg0KPHBhdGggZD0iTTk2MCAwVjIzLjI2OTJMODM0LjU2NSAxNzZINjIzLjE3NUw2ODcuNjQyIDBIOTYwWiIgZmlsbD0idXJsKCNwYWludDFfbGluZWFyXzMzMTRfMzQzODIpIi8+DQo8cGF0aCBkPSJNNjEyLjY4MSAwTDUwNS4yMzcgMTc2TDE2NS45MTQgMEg2MTIuNjgxWiIgZmlsbD0idXJsKCNwYWludDJfbGluZWFyXzMzMTRfMzQzODIpIi8+DQo8cGF0aCBkPSJNMCAxNzZINTA1LjIzN0wxNjUuOTE0IDBIMFYxNzZaIiBmaWxsPSJ1cmwoI3BhaW50M19saW5lYXJfMzMxNF8zNDM4MikiLz4NCjxwYXRoIGQ9Ik05NjAgMjMuMjY5Mkw2MjMuMTc1IDE3Nkw2ODcuNjQyIDBIOTYwVjIzLjI2OTJaIiBmaWxsPSJ1cmwoI3BhaW50NF9saW5lYXJfMzMxNF8zNDM4MikiLz4NCjxwYXRoIGQ9Ik02MTIuNjgxIDBMNTA1LjIzNyAxNzZMMjM1Ljg3NyAwSDYxMi42ODFaIiBmaWxsPSIjRDlEOUQ5Ii8+DQo8cGF0aCBkPSJNNTYwLjcwOCAwTDUwNS4yMzcgMTc2TDI4Mi44NTMgMEg1NjAuNzA4WiIgZmlsbD0idXJsKCNwYWludDVfbGluZWFyXzMzMTRfMzQzODIpIi8+DQo8ZGVmcz4NCjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQwX2xpbmVhcl8zMzE0XzM0MzgyIiB4MT0iNDgwIiB5MT0iMCIgeDI9IjQ4MCIgeTI9IjE3NiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPg0KPHN0b3Agc3RvcC1jb2xvcj0iI0U2RTZFNiIvPg0KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRDZENkQ2Ii8+DQo8L2xpbmVhckdyYWRpZW50Pg0KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDFfbGluZWFyXzMzMTRfMzQzODIiIHgxPSI1OTYuNzk2IiB5MT0iMTc2IiB4Mj0iNDg2LjYyMSIgeTI9Ii0xNDQuNDU3IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+DQo8c3RvcCBzdG9wLWNvbG9yPSIjREVERURFIi8+DQo8c3RvcCBvZmZzZXQ9IjAuNjQwNjI1IiBzdG9wLWNvbG9yPSIjRDdEN0Q3Ii8+DQo8L2xpbmVhckdyYWRpZW50Pg0KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDJfbGluZWFyXzMzMTRfMzQzODIiIHgxPSIyNDkuMTI4IiB5MT0iNS4xNDIxMmUtMDciIHgyPSIzODcuNDMiIHkyPSIzMjMuNzg3IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+DQo8c3RvcCBzdG9wLWNvbG9yPSIjRTZFNkU2Ii8+DQo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNFNkU2RTYiLz4NCjwvbGluZWFyR3JhZGllbnQ+DQo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50M19saW5lYXJfMzMxNF8zNDM4MiIgeDE9IjAuOTQ5NTQ4IiB5MT0iODgiIHgyPSI4MjQuNjkiIHkyPSI0NjguNzQ0IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+DQo8c3RvcCBzdG9wLWNvbG9yPSIjRTZFNkU2Ii8+DQo8c3RvcCBvZmZzZXQ9IjAuNTE1NjI1IiBzdG9wLWNvbG9yPSIjREFEQURBIi8+DQo8L2xpbmVhckdyYWRpZW50Pg0KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDRfbGluZWFyXzMzMTRfMzQzODIiIHgxPSItOS45NzAzMyIgeTE9IjMuMzg0NjEiIHgyPSIyNDYuMzk5IiB5Mj0iNTIwLjk4NSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPg0KPHN0b3Agc3RvcC1jb2xvcj0iI0U1RTVFNSIvPg0KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRDhEOEQ4Ii8+DQo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNEN0Q3RDciLz4NCjwvbGluZWFyR3JhZGllbnQ+DQo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50NV9saW5lYXJfMzMxNF8zNDM4MiIgeDE9IjMxMC4zMzgiIHkxPSI1LjA3ODY3ZS0wNiIgeDI9IjQ3MS4zNjQiIHkyPSIyMDIuODg0IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+DQo8c3RvcCBzdG9wLWNvbG9yPSIjREJEQkRCIi8+DQo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNFN0U3RTciLz4NCjwvbGluZWFyR3JhZGllbnQ+DQo8L2RlZnM+DQo8L3N2Zz4NCg==") right center / auto 100% no-repeat rgb(230, 230, 230);
+            box-sizing: border-box;
+        }
+
+        .footer-container {
+            max-width: 1536px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+        }
+
+        .footer-col {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer-col:not(:first-child) {
+            margin: 0 0 0 4.5rem;
+        }
+
+        .footer-col--middle {
+            flex: 1 1 0%;
+        }
+
+        .footer-col-right {
+            margin-left: auto !important;
+            align-self: flex-start;
+        }
+
+        .footer-title {
+            font-weight: 500;
+            font-size: 1.25rem;
+            line-height: 1.167;
+            color: #606060;
+            margin: 0;
+        }
+
+        .footer-title--middle {
+            font-weight: 500;
+            font-size: 1rem;
+            line-height: 1.235;
+            color: #606060;
+            margin: 0;
+        }
+
+        .footer-text {
+            margin: 0.5rem 0 0 0;
+            font-weight: 400;
+            font-size: 0.875rem;
+            line-height: 1.66;
+            color: #939393;
+        }
+
+        .footer-text.copyright {
+            margin-top: 0.5rem;
+            font-weight: 500;
+            font-size: 1rem;
+            line-height: 1.235;
+            color: #939393;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            margin-top: 0.25rem;
+        }
+
+        .footer-link {
+            font-weight: 400;
+            font-size: 0.875rem;
+            line-height: 1.66;
+            color: #939393;
+            display: inline-block;
+            text-decoration: underline #939393;
+            overflow-wrap: break-word;
+            transition: color 0.15s ease-in-out;
+            width: fit-content;
+        }
+
+        .footer-link:hover {
+            color: #606060;
+        }
+
+        .btn-portal {
+            display: flex;
+            align-items: center;
+            font-family: inherit;
+            font-weight: 500;
+            font-size: 1rem;
+            line-height: 1.235;
+            text-decoration: none;
+            padding: 0.75rem 0.875rem;
+            border-radius: 6px;
+            color: #606060;
+            background-color: #f1f1f1;
+            transition: background-color 0.15s ease-in-out;
+        }
+
+        .btn-portal:hover {
+            background-color: #fdfdfd;
+        }
+
+        .portal-icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            fill: currentColor;
+            color: #afafaf;
+            margin-left: 0.5rem;
+            flex-shrink: 0;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .footer-container {
+                flex-direction: column;
+                padding: 1.75rem 1.125rem calc(1.75rem + env(safe-area-inset-bottom, 0px));
+            }
+
+            .footer-col:not(:first-child),
+            .footer-col-right {
+                margin: 1.5rem 0 0 0 !important;
+                align-self: flex-start;
+            }
+
+            .footer-title {
+                font-size: 1.125rem;
+            }
+
+            .footer-title--middle {
+                font-size: 0.9375rem;
+            }
+
+            .footer-text,
+            .footer-link {
+                font-size: 0.8125rem;
+                line-height: 1.55;
+            }
+
+            .footer-text.copyright {
+                font-size: 0.875rem;
+            }
+
+            .btn-portal {
+                font-size: 0.9375rem;
+                padding: 0.65rem 0.85rem;
+            }
+        }
+
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: transform 0.225s cubic-bezier(0, 0, 0.2, 1), opacity 0.225s cubic-bezier(0, 0, 0.2, 1), visibility 0.225s;
+            width: calc(100% - 32px);
+            max-width: 420px;
+            pointer-events: none;
+        }
+
+        .toast-container.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+            pointer-events: auto;
+        }
+
+        .MuiAlert-outlinedSuccess {
+            display: flex;
+            align-items: center;
+            background-color: #ffffff;
+            border: 1.5px solid #00cc73;
+            border-radius: 10px;
+            padding: 12px 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        .MuiAlert-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #eafaf1;
+            border-radius: 8px;
+            margin-right: 14px;
+            flex-shrink: 0;
+        }
+
+        .MuiAlert-icon svg {
+            fill: #00cc73;
+            width: 24px;
+            height: 24px;
+        }
+
+        .MuiAlert-message {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .MuiAlertTitle-root {
+            font-weight: 700;
+            font-size: 15px;
+            line-height: 1.2;
+            color: #1a1a1a;
+            margin: 0 0 3px 0;
+        }
+
+        .MuiTypography-caption {
+            font-size: 13px;
+            color: #555555;
+            line-height: 1.2;
+        }
+
+        .MuiAlert-action {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            cursor: pointer;
+            margin-left: 12px;
+            border-radius: 50%;
+            transition: background-color 0.15s ease;
+        }
+
+        .MuiAlert-action:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        .MuiAlert-action svg {
+            fill: #9e9e9e;
+            width: 20px;
+            height: 20px;
+        }
+
+        /* === Экран авторизации NSTU ID (в стиле login2.nstu.ru) === */
+        :root {
+            --login-bg: #f1f1f1;
+            --login-card-bg: #ffffff;
+            --login-input-bg: #ffffff;
+            --login-input-border: #e6e6e6;
+            --login-input-hover: rgba(26, 26, 26, 0.15);
+            --login-label: #afafaf;
+            --login-accent: #00cc73;
+            --login-accent-hover: #00b365;
+            --login-link-hover: #0f8259;
+            --login-text: #1a1a1a;
+            --login-muted: #606060;
+        }
+
+        [data-theme="dark"] {
+            --login-bg: #0f1115;
+            --login-card-bg: #181a20;
+            --login-input-bg: #21242c;
+            --login-input-border: #2e323d;
+            --login-input-hover: rgba(255, 255, 255, 0.2);
+            --login-label: #9aa0a6;
+            --login-text: #f4f4f5;
+            --login-muted: #9aa0a6;
+        }
+
+        .login-screen {
+            background-color: var(--login-bg);
+            display: flex;
+            flex-direction: column;
+            flex: 1 0 auto;
+            width: 100%;
+            font-family: 'Stem', 'Golos Text', 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        .login-main-wrapper {
+            display: flex;
+            flex: 1 1 0%;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2.1875rem 1.1875rem 4rem;
+        }
+
+        .nstu-login-card {
+            color: var(--login-text);
+            background-color: var(--login-card-bg);
+            border-radius: 6px;
+            max-width: 40rem;
+            width: 100%;
+            padding: 3rem;
+        }
+
+        .nstu-logo-block {
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        [data-theme="dark"] .nstu-logo-block {
+            background-color: #ffffff;
+            border-radius: 6px;
+            padding: 10px 12px;
+        }
+
+        .nstu-logo-img {
+            display: block;
+            height: 85px;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        .nstu-alert-error {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            margin-top: 1.7rem;
+            border: 1px solid #f5c2c7;
+            border-radius: 6px;
+            color: #842029;
+            background-color: #f8d7da;
+            font-size: 1rem;
+            font-weight: 400;
+            line-height: 1.5625;
+        }
+
+        [data-theme="dark"] .nstu-alert-error {
+            color: #fca5a5;
+            background-color: rgba(229, 44, 67, 0.14);
+            border-color: rgba(229, 44, 67, 0.35);
+        }
+
+        .nstu-login-form {
+            display: flex;
+            flex-direction: column;
+            margin-top: 1.7rem;
+        }
+
+        .nstu-alert-error:not(.hidden) + .nstu-login-form {
+            margin-top: 1rem;
+        }
+
+        .nstu-floating-group {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .nstu-login-form .nstu-floating-group:first-child {
+            margin-top: 0.8rem;
+        }
+
+        .nstu-form-control {
+            background-color: var(--login-input-bg);
+            border: 2px solid var(--login-input-border);
+            border-radius: 6px;
+            color: var(--login-text);
+            display: block;
+            height: calc(2.4rem + 20px);
+            line-height: 1.25;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 400;
+            padding: 1.5625rem 0.625rem 0.5rem;
+            width: 100%;
+            outline: none;
+        }
+
+        .nstu-form-control--password {
+            padding-right: 3.25rem;
+        }
+
+        .nstu-form-control:hover {
+            border-color: var(--login-input-hover);
+        }
+
+        .nstu-form-control:focus {
+            border-color: var(--login-accent);
+        }
+
+        .nstu-form-control::placeholder {
+            color: transparent;
+        }
+
+        .nstu-form-label {
+            position: absolute;
+            top: 0;
+            left: 0;
+            padding: 0.875rem 0.625rem 0.5rem;
+            color: var(--login-label);
+            border: 2px solid transparent;
+            transform-origin: left top;
+            transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out, color 0.2s ease-in-out;
+            pointer-events: none;
+            font-size: 1rem;
+            line-height: 1.5625;
+        }
+
+        .nstu-form-control:focus + .nstu-form-label,
+        .nstu-form-control:not(:placeholder-shown) + .nstu-form-label {
+            transform: translateY(-20%) translateX(-2%) scale(0.8);
+            color: var(--login-accent);
+        }
+
+        .nstu-form-toggle {
+            position: absolute;
+            right: 10px;
+            top: 10%;
+            height: 80%;
+            cursor: pointer;
+            background-color: transparent;
+            border: none;
+            padding: 0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nstu-form-toggle > i {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 2.4rem;
+            width: 2.4rem;
+            border-radius: 50%;
+            transition: background-color 250ms ease-in;
+        }
+
+        .nstu-form-toggle > i.hidden {
+            display: none;
+        }
+
+        .nstu-form-toggle > i > svg {
+            fill: rgba(26, 26, 26, 0.5);
+            height: 65%;
+        }
+
+        [data-theme="dark"] .nstu-form-toggle > i > svg {
+            fill: var(--login-muted);
+        }
+
+        .nstu-form-toggle:hover > i,
+        .nstu-form-toggle:focus > i {
+            background-color: rgba(26, 26, 26, 0.05);
+        }
+
+        [data-theme="dark"] .nstu-form-toggle:hover > i {
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .nstu-login-extra {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0.25rem 0 1rem;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nstu-checkbox {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            user-select: none;
+            font-size: 1rem;
+            line-height: 1.334;
+            color: var(--login-text);
+        }
+
+        .nstu-checkbox input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 1rem;
+            height: 1rem;
+            border: 2px solid var(--login-input-border);
+            border-radius: 4px;
+            background-color: var(--login-input-bg);
+            cursor: pointer;
+            position: relative;
+            flex-shrink: 0;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .nstu-checkbox input[type="checkbox"]:hover {
+            border-color: var(--login-accent);
+        }
+
+        .nstu-checkbox input[type="checkbox"]:checked {
+            background-color: var(--login-accent);
+            border-color: var(--login-accent);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M3.2 8.4l3.2 3.2 6.4-6.8'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 12px 12px;
+        }
+
+        .nstu-forgot-link {
+            color: var(--login-accent);
+            text-decoration: none;
+            font-size: 1rem;
+            line-height: 1.334;
+            font-weight: 400;
+        }
+
+        .nstu-forgot-link:hover {
+            color: var(--login-link-hover);
+        }
+
+        .nstu-btn-submit {
+            position: relative;
+            overflow: hidden;
+            background-color: var(--login-accent);
+            border: 0;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 500;
+            width: 100%;
+            min-height: 54px;
+            padding: 16px 24px;
+            transition: background-color 300ms ease-in, opacity 0.2s ease;
+        }
+
+        .nstu-btn-submit:hover:not(:disabled) {
+            background-color: var(--login-accent-hover);
+        }
+
+        .nstu-btn-submit:disabled {
+            opacity: 0.72;
+            cursor: wait;
+        }
+
+        .nstu-btn-outline {
+            position: relative;
+            overflow: hidden;
+            background-color: var(--login-card-bg);
+            color: var(--login-accent);
+            border: 2px solid var(--login-accent);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 500;
+            width: 100%;
+            height: 53px;
+            margin-top: 1rem;
+            transition: background-color 250ms ease-in, color 250ms ease-in;
+        }
+
+        .nstu-btn-outline:hover {
+            background-color: var(--login-accent);
+            color: #ffffff;
+        }
+
+        .nstu-btn-submit > span.nstu-btn-label,
+        .nstu-btn-outline > span.nstu-btn-label {
+            position: relative;
+            z-index: 2;
+        }
+
+        span.nstu-ripple {
+            position: absolute;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: nstuRipple 0.75s linear;
+            background-color: #badbcc;
+            opacity: 0.55;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes nstuRipple {
+            to {
+                transform: scale(6);
+                opacity: 0;
+            }
+        }
+
+        .nstu-privacy-note {
+            margin-top: 1.15rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8125rem;
+            color: var(--login-muted);
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .nstu-privacy-note a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.15s ease;
+        }
+
+        .nstu-privacy-note a:hover,
+        .nstu-privacy-note a:focus {
+            color: var(--login-text);
+            text-decoration: none;
+        }
+
+        .app-shell {
+            display: flex;
+            flex-direction: column;
+            flex: 1 0 auto;
+            width: 100%;
+        }
+
+        .header-logo svg {
+            flex-shrink: 0;
+        }
+
+        .header-logo-title {
+            min-width: 0;
+            line-height: 1.25;
+        }
+
+        @media (max-width: 768px) {
+            .site-header {
+                height: auto;
+                min-height: 56px;
+                padding: 10px 16px;
+                margin-bottom: 18px;
+                gap: 10px;
+            }
+
+            .header-logo {
+                gap: 8px;
+                font-size: 14px;
+                min-width: 0;
+                flex: 1 1 auto;
+            }
+
+            .header-logo svg {
+                width: 24px;
+                height: 24px;
+            }
+
+            .header-logo-suffix {
+                display: none;
+            }
+
+            .header-controls {
+                gap: 6px;
+                flex-shrink: 0;
+            }
+
+            .icon-btn {
+                height: 34px;
+                padding: 0 8px;
+                font-size: 12px;
+                gap: 4px;
+            }
+
+            .user-profile {
+                padding: 2px 4px;
+                gap: 4px;
+            }
+
+            .user-info {
+                display: none;
+            }
+
+            .avatar {
+                width: 34px;
+                height: 34px;
+                font-size: 12px;
+            }
+
+            .user-menu,
+            .lang-menu {
+                max-width: calc(100vw - 24px);
+            }
+
+            .page-container {
+                padding: 0 16px 28px;
+            }
+
+            .top-info {
+                flex-direction: column;
+                gap: 12px;
+                margin-bottom: 16px;
+            }
+
+            .page-title {
+                font-size: 22px;
+            }
+
+            .deadline-badge {
+                width: 100%;
+                padding: 10px 12px;
+            }
+
+            .main-card {
+                padding: 20px 16px;
+            }
+
+            .step-section {
+                margin-bottom: 24px;
+            }
+
+            .step-title {
+                font-size: 18px;
+            }
+
+            .radio-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+                gap: 14px 12px;
+                overflow-x: visible;
+                flex-wrap: wrap;
+            }
+
+            .radio-item {
+                min-width: 0;
+            }
+
+            .days-grid {
+                gap: 12px 18px;
+            }
+
+            .teachers-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .action-card {
+                padding: 14px 16px;
+            }
+
+            .btn-submit,
+            .btn-cancel {
+                width: 100%;
+                min-height: 44px;
+                padding: 11px 18px;
+            }
+
+            .success-day {
+                font-size: 26px;
+            }
+
+            .teacher-box {
+                padding: 14px;
+                gap: 12px;
+            }
+
+            .teacher-photo {
+                width: 48px;
+                height: 48px;
+                flex-shrink: 0;
+            }
+
+            .modal-card {
+                padding: 22px 18px 18px;
+                width: calc(100% - 24px);
+                max-height: 88vh;
+                overflow-y: auto;
+            }
+
+            .modal-title {
+                font-size: 18px;
+            }
+
+            .modal-text {
+                font-size: 14px;
+                margin-bottom: 20px;
+            }
+
+            .modal-actions {
+                gap: 10px;
+            }
+
+            .btn,
+            .btn-modal-cancel,
+            .btn-modal-confirm {
+                height: 44px;
+                padding: 10px 14px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 719.98px) {
+            .nstu-logo-img {
+                height: 58px;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .login-main-wrapper {
+                padding: 1.25rem 0.875rem 1.75rem;
+                align-items: flex-start;
+            }
+
+            .nstu-login-card {
+                padding: 1.5rem 1.125rem;
+            }
+
+            .nstu-logo-img {
+                height: auto;
+                max-height: 56px;
+                width: 100%;
+                object-position: left center;
+            }
+
+            .nstu-alert-error {
+                margin-top: 1.125rem;
+                padding: 0.75rem 0.875rem;
+                font-size: 0.875rem;
+                line-height: 1.45;
+            }
+
+            .nstu-login-form {
+                margin-top: 1.25rem;
+            }
+
+            .nstu-login-form .nstu-floating-group:first-child {
+                margin-top: 0.4rem;
+            }
+
+            .nstu-floating-group {
+                margin-bottom: 0.875rem;
+            }
+
+            .nstu-form-control {
+                height: 52px;
+                font-size: 16px;
+                padding: 1.25rem 0.75rem 0.35rem;
+            }
+
+            .nstu-form-control--password {
+                padding-right: 3rem;
+            }
+
+            .nstu-form-label {
+                padding: 0.82rem 0.75rem 0.4rem;
+                font-size: 0.9375rem;
+                line-height: 1.35;
+            }
+
+            .nstu-form-control:focus + .nstu-form-label,
+            .nstu-form-control:not(:placeholder-shown) + .nstu-form-label {
+                transform: translateY(-22%) translateX(-2%) scale(0.76);
+            }
+
+            .nstu-form-toggle {
+                right: 6px;
+            }
+
+            .nstu-form-toggle > i {
+                height: 2.2rem;
+                width: 2.2rem;
+            }
+
+            .nstu-login-extra {
+                flex-wrap: nowrap;
+                gap: 8px;
+                margin: 0.125rem 0 1rem;
+            }
+
+            .nstu-checkbox {
+                gap: 8px;
+                font-size: 0.875rem;
+                white-space: nowrap;
+            }
+
+            .nstu-forgot-link {
+                font-size: 0.875rem;
+                white-space: nowrap;
+            }
+
+            .nstu-btn-submit {
+                min-height: 48px;
+                padding: 12px 16px;
+                font-size: 0.9375rem;
+            }
+
+            .nstu-btn-outline {
+                height: 48px;
+                margin-top: 0.875rem;
+                font-size: 0.9375rem;
+            }
+
+            .nstu-privacy-note {
+                margin-top: 1rem;
+                font-size: 0.75rem;
+                line-height: 1.35;
+                color: #888888;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .nstu-checkbox,
+            .nstu-forgot-link {
+                font-size: 0.8125rem;
+            }
+
+            #selected-lang-code {
+                display: none;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+    <main id="login-screen" class="login-screen hidden">
+        <div class="login-main-wrapper">
+            <div class="nstu-login-card">
+                <div class="nstu-logo-block">
+                    <img
+                        class="nstu-logo-img"
+                        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAmAAAABpCAYAAACd+58xAABMpklEQVR42uydC5QU1ZnHwcfmnPVEB9Shp3tmGI2rm+dRB5g3Iia7eZjX5uTsIw9RVwEfCYkmPhJkwBjFByD4ihiHrKICykAQjKKMj/iKEdSoUWMoBI15LZ3dZLMJzNy7/6/uvf1V9dfTt2s7aWGse87/3Oru6uqqW7du/fr7vvvVqLSkJS17f6lDyeUOPTqXy0xrbm78cmNjtrexMbeoqSnb39SUC0alpWYF7T0N6mtuzp0kP2v4FH2WyzXMGpWWtKRlxJQpU6aMymQyLXR9QzcXf37kkUeOdp/VoYRvfu3wyQHp69B50PnQBdCFh/UE34AuOmxyMAfqxfLclp5gHnQx9O3xRpeO7wrmQ5dj+QrUVzV3BQuae4KFqBc1dQZXo17c1BUswfK10HXQ9dAN2c7gxlxncBP03WzH1pvxug9aBn0PuiXbESyHbmvoCG7H6ztQr2hoD1aiXplpD+6CVkP9mY5gzbj2YC2W10Eb8HoDXt8zri24t75t671Yvq++LXjAagB60Ooh6BHoUeixQycFj0NPHDwpeBJ6Cnr64InBZmgLlp8ZOzF4FnoOen7MxOCFutbgxTGtwU+hl7D8MvQK9Cq0FQqgbQcdG7wGbT+oNdiB+hfQm6QDjw1+Bf2a9M5jg/+E8u9s3ZpH/YfmDwW9V87dVOvOQzdtdIwBumEn+V5jY+MU+h6JAGBUWmpacrnc0bb985AeTuEFn5aaFIDXLNvu+eJ2x3vL7Gd9o9KSlrSMmNLb2zuqpaVljL2+Fd0b3Wfvec976No/2X1W+NI5h/eocyEAmD4P9QWoL4S+cXiP/uZhPeoiLF/U0q16obnQPOhbLT36kvHd6tvQpeO79WXNXepy1Fegvqq5WwPC9EJoEbS4qVMtQX1NU5e+FrqhsVPdgPo70NJch7qpsVN/F7o516n7oO9B/5Ht0LdAt0K3QbdDADC9EvUq1Hdm2tVd0OpMh+7PtOs10PehdePa9fpxbWpDfZu6B8s/qG/T90L3QfdDD0CbDm3TD0IPQQ8fOkk/csgk/Sj0GPQ49AT0o7ETFQBMP416M+otB0/UW8ZO1M9Cz0E/GTNRvzBmgn4Regl6uW6CfgXvvUrC8taDJqjgoFa17aAJ+rWDWvV26HXojQNb9S+gN6FfQYAv/Rvovxqn6j994LN59Q9fVr03LNJjtswPav+vvcHdGIKEADDN3eTDDpeWWkOzLlIeEB3A+rWlqamxn270tN6otNSsYBCuA4Q5IA7MeYLli+FLt7RkWkalJS1pGSmFrVx8ne+ka994JbJz3J9kjM0LGcDeNVl/nQTgOg9yAAbrl56N1xehJviC9Fwsw/qlv4XlS6BvE3xB8yECsCtJgLAFFsCubupSi6ElTQRgnSGAXW8gTH+nEQCGuhjAlhGAQYAvBenlDQCwhna1IlQEwFCvJvgCcK21AHY3gGw9wGsDBAAj+FIEXxuxfP+hbWqTEQMYxAAGAbaeJABD/WPA148JwqAtWH7GABjga4J6HjUB2E/rJqiXAF0vQ68AvF4FeBkAa1UB6hDAoB0EYKjfIPh657Hqlwe2ql+PbdO/P+oTalfXqVp/9BxFIvga9Yu7VObh81IAS4vXzcXQlQ1v8rjxpzf1PQbCyDKZDUoDctO0UWlJS1pGrBXM/vnVRZKW73PfNVl9rQBgk9X5qOF+tBYwA2BzoLkQW8C6jQUM9aWo5xOEAbyKAWwRYGsx6iXN3QUL2HUAL1jADIDlOtVSBjCCLxUFsOUkawW7wwLYSoYwsn6pNdBaQBisX2odQZiBLwXrF0nfh3qjsIBNUg8Z+FKPoH7UWL/U4wUAIwvYRG0AzFq/xkxUz0E/wXIIYNCLBGHOAgboIvj6uQWwbSSA1nbUOwBfr2OZAOy3TVP1nztP0fojX92pPvJVgq9Qc25YqEe/sUr/7YvXqNz9Z6cAlhYfgAWQJktXS0vqXtxTC2DrUxSPR6JrJT1XaUnL28IKHobnuGuf/iCL+6OzgEUAjCxgMQCbbQEsdEGiBoBpB2CXtpAFzCh0QULkfiSxBazTWMCgiAVMEYDd6CxguYgLEtAFAIMLMoQwDQCDBaxDhS5I1Csb2vWdxvqlIL0GWotlsoAZALMWMMDWD4wVTG8k+IL1C9ID9e36QWP9UpD+IcDr0UPajAsSwPUEhBgwwJexgG2G9YsA7JliFyREFjACsJcIwKCfOQCDAgjuRwXpXzWdoP/7/Z/JD33wbK0+/BUSAZh2ADbnegNf+7xxpz7kyV7d9DYAsD0lJqnOluovuEwLbae21q9ssCe7sv5S7ZrGr6X9/6/dBmlf//8fd+pOT1wkgNkYMA0LmAKAqRDAoNnOBWksYPpi1BwDZi1gLREAMxCmQgBDvRh1CGCArmsBWwxgnRLA2AUZxoAxgLWrO1ADvgoAVnBBWq3DaxcD5lyQMQvYoZMMgBW7IKHQBQngQvyXAnyRC1I9dUjohtRhDJiBLwXp0ALmAGyMdUFGAQzQRQC2bWy7/u1RH9f/23Gy1v84SykSwZeTBbBeA19q9Our9H7bblG5e8/SuXtHHoDVobhAfyhfFLPU39iYmVIupoa+V040449mndEslAoBRu4H3qNtVDrwWL/+gHQx5frMfki3lNtf36BF3x9uckPEvN1XaiYktWUlEyKozcwxN/ZW0GYL3bry3PB+0n6b7Yq27fPvE88UTHp+uC9kP+mJmRPr0TblBBT/NkrsQ1+lfYh+y9f2vuvBr9L7Qv0jQfsmvp6hPnM9y75M1wy9V3n7NMwq1caViL8lj9/0UeEiDoa7dmU/ke3oLNJiG54xxL8fPHYkE/dzGps96/VTm9C1V8nEH9F+9tjL9J/YPiS4zhYmu9Y56B1tdoxdd1N0vD3iiCPM9sX153ctuu2ZsYx/K9I3VpfZDK9rtwMXJAAM0OUsYKELEkIMmJpNAfhRC1iLsYBdDOjiGDCSDcI3LkhdcEEaK5gBMOg66HobhH8j6hDA4Hb8LoLxQxckarKAcQxYpwWwmAvSApiMAQOAOQsY1GYADMsb69vhfnQxYJMMgKF+GPohARj0WBiA36afIACDnjLuR/U0QVhoAZukGcAmqDAGDPAF65eKAtgbTVPVH9unaQTU5yFNAnxpB2D6w19RJFjAYPlaoEe/vjLUPuR+fH6JAbAfnDlCAIwvWOcy86ivDqXUP0Nex6uA9sMDNd5tyAE0+fHwzYYHfm8QNu9nMFy7ms/4fQZKeRy0D9ymciBjkCsHaiFoarGuPDcLoXwlbVLd+cn2Fx+T+4z6o+8YigddchH4+z6fP6dh3cLYXtL29Jfk1wPvSxX939M/PVooZn9CctvSbevr+5WoNPDkFiY/ftlP6Bz6tiFgRv7JyFc2hsi+5xdfD8XjdLLjl2CU/PvyXpHgfsSw5rnWpQswc7xdV9E1w4HyDaMxhrjt31xpigls4zAxw9H9FveNreXgC/t8TKSdVAhg5x5eCMJXF6C2QfgK1q8YgM0LXZDWAkbxXyTnggRsXQHZWZDKuSAhvRiC9UtdBxWC8KGljV0hgLEFrEMvM25IngVpXZArjPSqUO36LgDXaiz3o3YABviiIHxlXZBsASMIA2Q9AG3CewMyCF+xC5IBDG5ITQAWdUHaGDD1AmoAWOiC3A7o2vm+f9q5+/iZWn3oS4qga+hDXzLgxQDG1i+oN4SvFQ7A1D6oMw+cQ/A1cgCMB+t89IZDA2xLWAhk6PvZIPovqg5F3nDcgGRiaZxcziu2CvH0//JQkxug7/N+GIgRg4jnePDb/eWOh/7BJwUw+y9al7kJaVI1N1QJYP5gfz+Acdu6NqF9p3PEbSIgzHt+3HbcTdxqwDso++FLApgHOqoEMHkDqx7A+uj3hhXarbL+D+jha8jX/wNxrm2hZUDOluj1KvbZc8y8H9mgVBs7CC91vNE+UtpymA0S9i/ZT1h5fC9s42G2kac/ayXhK369LKLvDjeG0PrU7qWOl9rajZulPqffLx6nabnkGIpj9hz/nOg4bfbZjLO033i9KNp/6lBSAIvlCKPvBzEAO8cE4YcWsPOdBYxckIeZNBSzAV5z8H4vwZebBQlZC5iysyDV5RyErxegXtBkLGBuFuS1TdYFSRYw1C4GDIH4BGEcA+ZckFDBAgbRLEjIWsA4BswE4SMGbBxbwNYDsgBgimPAOAh/AJKzIDkNxZOwelkA4zQUBGDOBUmB+GT9OqRd//KoE9UfJn1RDZ2A2K4PhlKhCL7Y+kW10hEXZO91CzSAywoQtmOFfsfPbta5e8402vDWAhiBQuXKLSoHYJEOly/noqSBLDpoyxuO/I1yA6R022Fg5At3ln8/5MUv/4E3TSuzHQyqxtWYBMAi/9Dz8WOWbcHHlA2iAd5UG/CJgdyAD8A8sJn3AJgAHLleNhBWEHF+5Dbk+cmyldMzKGPdPrHdhABWh+LOO6eXSAhgbDnVoj0TlCTXQ7L25Rxm5foM9ylv/+/l/u+xgsk+p0mcrFa2MZ1nn5VyuNmpvjFEtq38TMZfSgset6EEWN6GAzQJi9TWNL7S9ewft2U/SgQ/MrwhP9x5oXXKuxl5HE8BrNAnRhf+WLMU5QEzsyAhF4TvXJDfxLK1grkYMOOCjKShQCJWFU1DAQtYzAW5GIq4IGUMGNyOhVmQcDsui+QBM7MgXR4wxH9lILKAkfULy6R+F4Rv4Euth2IxYAbAlHVBatIAXI9IwmpckLB+QcYFCfhCDJgBMBeEX5SG4ufNJ+jfT/qCGpp6Vp6ga+iEs/QQahLAi6SGbA3wMmIXJODrKoIukrF82eUxj89T2Q1n6uyGM1C/dQCWVB5LzTQf9EggYAtWcgDLTImvJ298NKBVkFy2CCrlwJokdscPYNI6QjdCH4A5CDMDtP/GyzETPgDjGwVbOeRAn9SyQcchzoMY3P1AIo5XDMp++PIDmIRiC369iQFMWo766CZWKwCT7Zu8/3P/5fasar9x/n0WV1q/egBLHl8nAVACmHAvekFOHh/HS/lLDQBM7LeIFxXg6R/H93wAy66mz6KqQ6kGwKTrsXF0dAyJJWQ9h1yQBQDrYQCziVidC9IAGCxgpPERADMWMJuI1QThL0BtgvC7HYBxGgooFgMGSxgBWB9ALJaIFXUsEStkZ0G6RKwchG+sXwrS6zN2FmQsDUWYB0zHY8AAYARfLggf4OUSsT7pLGChEGTfPFW/+d5P53cdN10PTT2TRODlpMLaWMAcfLEVjAFM9157ld6XgIu04w6qlZUet/GrOnv3GUbrzxghACZdCf4bNF9cSW84UYuQGDzEoO4fhPlfHG9fDizVAxhDIt/c6HM/gGUDgpHKk4Jm13gATHzmBlwPgFUMA+wyyW4pCeoVBur7BmWGL4b/pAAm3Ze5k2j7iQGM3crcnmjfWgEYwbzsd/4+w6CU/DryXKMyTEBY2EoHanuOuwoA859H2U/854hBTl5X9HpPAjC29MrtJemvuZyA6D0YwKRsv99sALkKAJOfKROA3/RpBjBOQ6E4BsxYwFwm/DktYQyYdUFyGopYIla4IE0mfArC5xgwArDFcQDjGDDEf92Uc3nAOtgFGU3EGsmEHwvCpyz4bAHTURdkxAIWc0HaWZAKAfgk7dJQPAaxC9LMhNxc36G3H3Wi/t2Ez+uh488IpQBeqIsBzICXsYDFICzqhpwLy1cMurDsdMCzV+vsujN0w90zFQCMlt9SF2RLgiItNXIw5Ru/v8iB3x/zQutG/3WxWZ8HD77pJxuEad89N4cqAUxam+g9D4CJf9AVuhUCz6AqoMO1ZdUAJvtZXtzY+b3EpchyOCDdZMkBDPsqLJ7JAEy6ld15ryWAyTaXxQdCvM/J+3+5eE75J4T7dtUA5p8F2W/A2D45gmdT56sBMG5D6WaWFsDaAxgdhxDPXGYrlzgWnuVZXo394g+VnAjQ51HgATCoccC3H14A82tTUgCTQfc8htj32AJ2rgMw6PwSecAiFjCeBckWsCiAcRqK0AXZDQDrVBXPggRwxdNQdLILMmIBWxUCWDvPggSIiVmQ7lFE0H1QDMDqIZsH7JF4HjD1OOoXm6eq3034nBo8bnp+6LgZamjKDDU4ZaYmqePPUARf0gp2dswNOcTWL2v5ulLv64BrO9VOKxS9P/ah2brh+zON1s1UqEdEEL74N+Ut8jsSwPwz5ER8UeIbh/yO3LfqAUxslwc+L4DxP0B/kYAjAUy6QRk6qgAwj4tD9r1qAQzKk9wy94VkAMZQzDEvSQBMwixb4moIYBLAk/f/oFoA81vBpAXbd9y0nBTA6Lf4GPzyA1jysUxsu9YA5lee4LfULOMk8ljAKpIfwPyqwAXZ31JUjIUqG0StVkkBTAbdN4bpKXwABvUM74KE5sUfRaQudRAG6DIWsKI8YLCCXQMQc7MgYxYwvF5qAvBVIQ8YQAsuSFXKAoYYMAIwRQBWcEHC9bgWEFZIxAoVPwsS8KVimfDrnQvSpKF4bvxUveO9n8r/ufs0PTh5uh48boYm+CLoGmIpawUjCDM1Wb/ggiQ5ACu2fvVecwXBltpn++0EYQrS+9KyfW//V/sAXrB+rZ1JwvLbHsD4H6JnFqSThYZlfNHwDC6+AQkLWEILgLSKVQ9g0jriucmKGJUqzq2AAA665/avHsD8Qb687eotYLR92ifRFxIAGLti2M2bHMCkW5nXrL0FrAoAG/Bbkqu3gsnxwg9XydbhvidnY6PgHLsZiMICJl25QVJr/p5kAaPl0mMotw9Zuoax5i2jPlepeAtJLWBZvwUMn3m2M5A8CJ9zfkVCN/qTABh9fwxKZAzZan+fAYyD8GMuSM0uyCIAazFB+PGHcXepy7AcSUOhii1g5H4UmfAhdkHCAiYBTN9aiAHrNHnAoBUAMHZBmiB8lwl/HfKB3W2kN0D3EHzFZkGaGDAHYI+O69A/O+pjemfrv+nBntP1UM/piuBraPJ0RQAGGfACiFEN+GL3o7SCRS1gylrAYPm6QhnYgraz9iERjKE+4JmrVcOamTqzdgbXa0cKgMmbrR9QpAvCf8Ph9XyxK3UolQYt83YkKNB2qgEwTmQpgno9xyzgMDlMyhtqL1t8ePD96wCYdC1IN3b1MWB0M6W+ICHMD2AG5oUrJhGASQtavOy5MWDSfebv/9VbwQiG5D7K45AA6AcwHwx7QFqce/8YKd2p1YYx1G4WpBjPq9jvvTQPmFxnaxIAiwbdQzv5t2MAJmPAzkd9AWr3MG6XB6y3MAvSPYoIijwLkoPwjQVsAWp+FmQ3AZi6xlq/YAUzAAYtLfUoIpOMtehh3NYC1gALGGDLApjuLwAYB+FzDJgBMAThkxCEbyxgm2Ht+u2x/6oHu0/LQ4rgC6KarV8Wwgi+SAAvAWBRCxi7INkCNheWLwCW2i8OX6qwbAGsfsMs3bDGwJdTZs2MrXs7gPGAyYNQkqnyPmuQLDLuzDM12p8oUw5Cs5Jsh29S8ubAkCduCJ5jljOsfDApz4EEMAkdyQFsuMzUnhlgfLOqEEhkoL4clP0QJtsT9RaCYtm2yQGMAYstaLUHMNn/oYWVZCGX55S3k7z/+61gqMUN19dmfgDzz5CW1wv/ifMDWPKxzH/tyv2pHYCxhZ2PX+x3vtIs/3szgOH7oyPj4+YEABab5Rj/Yy0BjDPhQyINBTSbLWCKHsZtAUxdMp5nQV4G4IoG4ZMWQIuiFjAAWPRZkDeaB3ErkweMH8ZdeBYkBPhSxUH45IK0mfANgAG8CMCcBWy9AzBj/VKQfgrQtfXdn8j/qeNkNdj17wRfGrUaIuiyGnLWL9QEXc4CZq1fzgXJ7seI9cu5IG0OMLgdLwdc3WaAa4eBrv0ges+8Nvqbl5bqTP8MlVk9Qzf0z9SonUaEBYwTH3JSwqqyrfsfd+SZ8SeSo4pCYCDjD+TxyO3I4+Gko/ImUM7dIo9ZtmslYCFzDg0bGxcIN2hiAKt+X7zZ8rkN89DCOhTfoEwQVnmG82wgoDghgHnas6YAlrT/yz4qY7H8/Z8hjs+l3woGBQzmHqs0jrkaCxjDoxw/3GxVD4CJ4/KPZfLalTAjt8MZ9WsDYNROIsRBzozdUsl+0zp7FYDJpKnarZMAwPIkMYaUsYApzoQfATDULhGrsYJZC9j4ggtSOwsYHkWkYxYwLMP6paDQ+mUk84AtzXUAwOTDuG8x0svx+jYA120mCN8AGOoCgEGUiLXULMj7M53qhSM/pn9zzL/o3Z2n6hC8Ok8FgJ2qdjsI64EYwkL4cooC2GBpFyQBF8OXESxflxNokdS+r90G8MLya8upNhBG7+0wdd3DF6nMXQRc023tlkcEgMl/35B7TpzLueKe+1cuwaFZjwf94mSwtA0a8Hnw5IFcuidL74cduJfJ/fAfD/1+0XYGhAtTAhhbR5LeZGXCzICOlyxDbj/scyrzsj3kTVkGiScHsOr2RSZqpXPJ25Hnhz73D8pseZMQJgGs+JxVAWDCrVxrAPO1r7//S3iUVkXu/3yeZP/3HYfvCRa5XGZaND6JXg8nhh9ez22z+GkMtM9uPywwBrSO3wLGfTDJGCKvXf+YKK/L6gHMjZtyDDXgJCx3njGH4TV+7unzvQDABmQfcjNC+bs+AJNjCFuay1vADrcABvGzIAFhoQWMH8YN2RgwBOEfZgEMMWCXRtNQmEz4NggfMWBYjlvA2AXpMuHfRPFfUB9JPoyb84A18CzIVRkOwo8BGOpHYe369dH/rAc7Tt25u+MUgi4sn6KohpwFjMTWLwdfqIcAXqRBkoMvsn5JAGMLmHE/wvI1X4Wg9ZoBMNRYXm4ADIp9htf1d39ZZ+6cocfdOV0DuiC3PH0vd0HKzNBu8CsnzpxdxbMgedD33oSk5MBZ5fEsEv/OxW8kvcnKrP0e5XkAlxAgLD7VAVg+6b6IbSXqJ/5B2Q9hDGAS7JIDmGzP2gNYte0rM7RLCHPb8WhZAledaAsBPVXMxBPwKMQpbCqIAcuL7XjGkOTXLvej2s6CZOjz77f/+3s6gHm006WxSQZg2a38x9oPYHgWZI+JASMLGFySJgasWxWloeAYMNSchoKfBWkBTC0gFySsXvwook6aCRlLxGoy4XdpkwesK0zECviKZsJXy431S7k0FPZRRLFErP3QD8dPVS+/++P5P046Se9uP5mAi6QAYGT9YgsYZK1fAsKc5csCGMeADQtgZxXiwEi9i+cTZDkxcPFrC2MGvg54egFg63Q1btV0DRF4qQzgC0BGr2tvAYNLhwaNhEGWDCOQL0CeZyrKG6q0isgbRznRjdM9U62CGIdptH6p/aABRl48pfeJ1i2xnTxtp3T8kLlxuRucb/uJ2lXCT57aozxINrjzsazS/kHblL/PFh/3qCDvvvhjxQaS9JNIX/hkuWB0Xi/3YB0Ku8tMH+J99Pf3UlAl2sjT9r51k/cNf+H+L6EhSf+n9vT3f//EFH/MHe9fMjGAea4X7p+R80j9YrgYMLEdTxsmHBPzUJ9oD+916e+35UTnjdsh6X7zuZdjm9yHSo8L6k9yrcscXFjPzUJkiBzN25cia2v8HDKAue1Fz80RRxwRHUM2l2u/1tZWaodPu+1wGgrzMG77LEhOQzEb6oXICmYBTLlErJcYC5iaj9dwQYqHcVsA0/JZkPwoIjcLkjPhG1kXpA3Cb1cuBiwMwoe+n+3Szxz5Uf3mBz6rd7dNA3hNo1oRgJEIvkiDFsBQq1DsfnQQZl2PDGHRmZDO/SgALJKCYm5p+FKR12Z5262F5bEbLyTQcgAGAcbo9Uosrzw9GDWCC3Xs6PTvvXc/5Hbe0nZFqe1+SGvMX7pNYucnLSOm//tzfyUPfPfnDJP77d9n/76MkDGk+v1OS+LCz4KMuSABYFEXpIWweTYP2MUEX6j5UUQRAEO9wKShiAMYlgFgHAOWM4lYOQaM01CwC7JTuCA3tUwl6FK7JpyU3wWLF8HXIMCLJACMLWBs/TJSBF+7IeeCDGsAFwfhE3wV4sDUoMuEb4Tls5SxfF3moIqk97fABdiyy7c68MJro3e8cpMet+J0Xb/ydEUCcGlI0XsGwGABS0ta9vwiASwtaRElwQzdWgBY9WkU0vE5LX+R4tJQKAIwzgM2uZAJn2dBGivYxZyIVQHAOA8YdCXHgGlnAYtlwgd4GQDr0uEsSMjEgEFZtoDF0lBAGwFdz//9iTv/p/VzetfEL+rdAC8HX1hWVJMG209WMfhyrkgAmJV1QRbckARewg0Zcz9S7bLgQ8rNhAR8zbXwtT8gy0GXAy+q3Wf7b2PR+wc8dRUBmKpfcZqBLtIdRvVG6QWelhTA0jKCi3xWbApgaXnbW8A4DQXgC/VFlIwVsGVjwJSdBcnPgmyJPIoIcjFg7ILsVEua4wD2HdQuCH+pywOGGtYvk4YCuqOxW//o7z6i33j/Z/Su1s/rXRO+oHcDvmytHIShdtYvDUWtYIrgiySsYNb6NQQAc9YvSDkLWNT9GI8B40cRzb36MgtVt+j9oAhgKX4ftfsMIObqQ9acrQBZqv720wBbp3FtIQyv0ws8LSmApWVEWr04Txr3G08Os76S+cv8sZ59pDqUFMDSskcWigE71+QBMy5IANeFNg6s1CxIdkF2l3JBqmIAuxpa0twdt4CZ+C+1FBDmYsBCAEN9D6xdr78P0HXM53YSeJF2A7p2QahVCGFWuyMuSKoNeIkYMI4Di7gfSUMyEWtpAAN8Dbr4r+PP1PNg+QJYDa+A5MCMxJD2f+yde4xfRRXH+w8t25bub1+23UcfUCjyCCAPpd2+LA+BFkpbJCJlW7YSNSYSRUOMSVWMNQRoKY/SsmW35RUNSWtiMMbokoiJJiY1GKJS6I3+a+Rnus+WZMbvuTPTc++e3+50uOzP/rZzkpOZO/fxu7+593fv53fOmTPnv/sCAVaqLa8Dul7jumtH2/FpUaJEAItS8yJjvsQovypIBLAoZ78FDHV2QQoAU3YqoiyAqZ1QBjAzCvLJDp4L0mXCR/wXqc4CmLOA/XLxGn30kjvKQ1fdq0595ss6qxbCFAEYlMDLWcCg7IpkZQuYiAPjJKwMYXn4ymXBtwCWnYoIlq+denoOtg65OrcnOSBTWTAr/eb7BFiq5VWAFhR1QNhDuuXV7brlte2oU1u0gEWpDSFLA1k0SAFjMRA3ii8r/25j/Wo/XDvAzuk36D5PE5RGifKJxYBRGgqUmSB8BrBFneyChHIMWCYIH3UeBclB+E93AMCg2RgwqN4L7evoVG8vuVX/6/K79amrv6RSveY+DWXwyqsiC1gWwgx8CfBKY8FsGop8DjAowxc0lwmf01AYAMtnwqfYrx/u/gkBl1G4Gi18KdfGy1wnKMuub37jG7rlla9AtxN0KVICMVeaegSwKFGiRIkSZcq7IDMxYAoxYCYNxWkXZKfKTkX0GEEYxYFBjQVsOVvAoDwZ9/J8ItYOMxfk4cWf1/+8bAOg674yoEufhKJUJwFeH11zn4I6K5j6CNCVATALX3kXJFSdYghj92PG+pVJwirckNlgfLaAySB8gq/pySFoDrRg9aJlqdNdmQGyWX96XAG8SHWqL2/Xza90K1NnxXJ0QUaJEiVKlChT3QLGc0EiD9j4oyD1j1LtzFnA2AWJAHwHYB0mE/5uKAXhv7FoDQXUl09csbm/VvsJoJVMTw6mQGXKQ8oCmW0DZKGNgIzWnwd166lO60pvPqpbDjFoUb35ULdufrlbuWXSpkPd0QIWJUqUKFGinFsxYCtFHrAdAC4bhK9yc0FSGooxecCegD4F8Hp+4Qr92wtv1snS9Xr08s365BX36NEr761ZAANUJQa2DsGiBdA6ToBlFfUZWIc6K5Z5G6z/+34F2FIGulAeNOVpPditqQ3rUUYAixIlSpQoUc4lF6TLhK/IBTn+VEQ8GTfygBGAKZcH7PWFq/UHS27XJy/d8OHopXerk5dvAnxt1qeuuEfVNIAdTwFMWeBycIVlB19Yx+2k6jyr1Db7j4/r5j5Yuw5a+EIdoGXL7Xbdg7QOZXRBRjm3haYg6eioPKWNTS/Qn05FEiVKlCi1D2Ar8gDGLkhAmAOwTnV6KiLoTsAXxYC9snCVenvx2vJ/L7pDjyyBxeuSO9XIpRv06Kfv1qOXEYDVvgVsBgHY8T49g4DruFFaPu/4QUVlqompszKsNb7+dd3c2w190Gifq6OEtvS5kjQG4Uc51wFMTFYtsqe3tbVcPS1KlChRatkF+Qg0HQWJkvKAcSLWlYCvvAvyMWsBewIuxl8tXKPfW3SLHl58ux4h+LponR65+E49csldenTpBpVawC7bBCuYA7B7atcC9kFf4gBrhoWttDSqZhjLmKL27Doq6955Tjf1PqiaXwJw2bKJFHVu79ZU2nq0gEU5d4UTcGqr/SbVRdtunvwYYBYlSpQotR6E/whAiwDsUZRQGQMGdXnAehesUP9YsFYPLbjlw+EFt+rhRV/QI4tvUymALVmnRwnAlt4FdRawjSYG7Mov6lO17IL8oDchmEo1cSVAiy1fyq3HthbS0jZV/+b3dApdBwi8tqlsiXaqA8K6CcqU3S5awKKc84L5AR+maWociLG2H46Tc0eJEmWqzAWp01GQgK5HURoA4xiwngUr9O86Vpb/07ZGD7XfpIc7btbDC2D5WmgB7MLb9fCFBGDGAjYK+IL1CwC2USMGDLpZAcBq3AXZBwDr1UYBVgRZpClkUZ3XGesXb9Pw6tdUU08KVq5k7THaeMCCWc+2CGBRooyxhlEWctIIXlGiRJky8siSVSYNhbV+uTQUSDmhftG+Qv+tdaUenLdKD80HfLV+Xg+1rXUQpgjA2AK2zgLYerggUwhT1gKmDIDVeAwYLGBQB1qK6wxeru7WUdvsP/xUN/YArl4EWNnS1GH9glK9kdusbktqeWqa9vZ5q0lLpfiy/LhSglCMk+zL8GPE6xGluvcNPwuqcIxa6MM4RVeUCdJQALhcHrC9HZ363bnL9UBzZ3mwpVMPzl2ph+atzgMYLGBwQeoRwJezgAHAXAC+AbA0CH8jBeG7NBSq5gEM4HV+DsJeQp3bsMxq2lT9ke/oxv3bUm2CArZUWkJT+Erbtipqd3UCsGrBErl4QhXzt31TBka3H+b4nJz2w5XUVWGUW687nhzplj829j9qXVH92YcwLfP5TCzus8YGbtO+7th+S0zrDneccY7RO/E5dGyotH+xvpRCD3zaNuAYfG5YPznXQh6Dt+Xzdv1D9+bEfTl/Q/aaBszndzXfx/4pZeh83fb0mfy74fMMveahfVaCuD6jOLjg3zA+h/aj73KG940Wina5f+Xrhm23mvPNHwPncJTvPd/3bd0xzv2biGMEXRM+X753+DqFKu0f0Ie9Y/sQbbs+xudGD8lUGgVJ0wT9ev6y8r8bPqcHGm7UA03L9GDzcj3YskIPfkpawIbbb1LkgoQqQJgiAIOSFUyNXrxejSII3wHYSVjACMBGEYR/6qraBTBAVgK14AWl8v2XtNPzAV0WxLDeLNe9u1c37tsKtaCFEsuob3UQltbR7rZRWIZWE8DadKhSQHQmTqcr/6CkemvCbUbpgTp2DsFMfE8y3sOdYMQdd+yDlfbj85lYxpswmvb1TbDLkMXfZ5xj9Psn85X7F+tLCYn+ayiPIScaluDi+pvOKfxaMHTI+4hfXm6deInKkZCJuKbhIyzLDJG+yaP5nKjMtgVe8/A+498AaW+R37CATnHfhNx78rqZP1be89g1MSBL8KoEcyWI7Ifweyd7nUKV9vf3Yb4tC5CAenN/Beq0KFND/tp4gzox53o9UH+DGih9Vg823qhSAGtapmABUw7ABuevBnzlLWDkgkwBDKMgOQh/vXKjILNpKOCCrOkgfEBWYiALaoELoAUIO2DKjALE0nLW73cScKnGF7ZSqRtQd0rAhXboNt2A0rXZ9qRaEynTg2esZqGn0nqalFY+eKUli7ajl518+PN6PIzKEl7kAw2fy/tWFcA49cFkAdiZ9qWxKnBfel6iZRzjB4sg+ZGFfD2MRccPYPxSZPgKvxZ8fkUArARxnxUOYNwP3I9eYEyy4FNtAOM+8wMYfRZ9t6ySZYeOz78zCZ1kseK+lLnXzHFaBbTI61b53qO4PfoMPgbfv/J3xvDFx8h91wywtB7Jrity79A+FZ+FvP1bldbTfnydxu/DMd+/TN/V9V2F4z6cvT+5nXValKkhA7OvVQNzrlcn6m/QBGADjTfqwdQC1skWsLkpgAkLGABMDZMb0gbhDy/hNBTsgjRB+LXuggR0JQauAF+ArjpbUhuXps0tNxz8qm7cS5BlIYx0b14bsM5pUwpjXdj2/xEDFm4VyltESqVQiwM/mOQ/Y4IDfgi18wuqmgAm/zEnkwBgQX3JEMZ9KSDR44ahFxsDrQSwMPiS18JnQSQYCAUwaQ2SQFDcCibdh+IzqgJg8jcg02/4z0WOKJXbgW8YStC3YsfKFut+ed389x61Z68b97uAXZ3+yRPCzwxyqeKUgixg6INdIfeOzEfn/4OWdxHL7y/+cHo8Ezi/GD82leXEBddpZwE7YQHMWMCWKwYwckGuVgRgw21rVR7A2AI2bC1glIgVAEYjIW0M2KaaT8QKqEqgWqgBsByUkc78yx7d8HyXgSyUDXu7VMPzqKMkdctufSPqTrF81gMYP3T9Dwmsz28r1+/OvJy7+J+wcTXwltUHMPp899DOvsQ8x/C/jGVfcnLR8L6UrrIAkQDG5yXhK/xamOvJMI2yPwzApDXI95IqbgXjPuWYm2oBGFuDuM8AnoEAJs9Dbodl0R4CcXzd+Pcb3u98DLZ2h4dT+O8dhrtPEsAIusSfJ8+2DkAjgEHOdQAbAIAZC5iJARtsXKYG2AJGQfhwQ1oLWLtxQZpRkNYCRgDm0lCYGLAUwEYAYCftKMipAGB1KWQRYPUQZDnwUnUWxLJtc458Vzc810UwpQxUoY6yhGUqaR2XXaYdiuXaADBswy8nv6uTH65wPXgsEiLWqEoA5nvhjw9QdAx/TJFvf5RHg/tSWsbEbywUwDgejeNt+MUSdi3YgsgwHQpgDAoMccVfUtIKJs+boaKaAMZ9xr8vCQLhrje+x6RF0X/fSHfnRNfNA3IO6o/4wKQ4gElrOv2GCgBY8DbSqsp/tiKAsZyzLsgTGQAbzFjAhigGjEZBzl2lMkH4qmIaCgThjy5Zp9I0FEspBizvghzlTPg1DGA9OlUDWXBHQh2MHUMJpXXUVjrwkG54tssAFsrScw8oU3ap03VaT2rbSM3y2Q1gMni0NfErx/343BPeh7l0WZT9n+8HMOky43/kEwIUjiljW6RFw1nTSMVLsGBfChdIAQDzwFcQgNH+eZgOB7AxFtHdnpdUISuYxzIkA9/916ocCmB0P8g+8wOYnT+zN69o477rl3DCEBpw7xUAsNz9nojzYBAsDmAyhKCXtw0HsOLPIfksigBmJbogAWCZUZAD2VGQc3OjIF0iVgtgt53OhA8AM6MgKRM+A9iUyIQPqErqjhnYQh1WLwtcULuMOhTrZ731Y1165gGjzwKsUDY805Uqt1sIc+u4TuuO1xaA+dUDYBJE2CrhB7AA9QEYxz3J+DMJYGyVMv/qeaQY/bulBympHFJfGcACVFjAPP0bAmBlUjnaLBzAOOaGR7CGAZi0BhEM+l9Sxa1g3N56pOjo4QAAE64yDwgEnQunkpDnEK6td4UDGD87qgFgJYi4dyYHwHSIRgCLkndBXnCdsqMgVR7AZBD+sLF+kToAgwvyNjcXpOIYMJ6MmwDsFILwax7ACLSOvahdCQBLYYxK09ajqX3Oz76lS3ssaO0R6tap8dpQ1pIFLFkUJKWSf7QX/6M/IwADwBBATKRnBmDSZeZxJwnXwsTK/35FX1r3UHhfslunsAUsHyOzVUBYAIBVsiCGAhhvy9Ygz0uqsBWM7wEJGpU+m76n577rO1MAoz739FnAKEhWOkc5Ak+CT/i9Fw5gErYqW8WKA1hlS+IkW8B6Q3owBuFHcTFgasCNgoQVjFJQpADW3KkqJmIFhJk0FHIuSHJBchoK5AGzAFbrUxHVvdeTzARgOfhidcsEZC+qme88o+v3bFElp08DqKD5eqpYb5br03Vb0raGPV1oO5sBjANyi8RsyBcvW5z42OzSq04MmHSZeQFMPjj7K4GXGXko9i/el/JFkRQFsOxoST+E8bVwVjkDMMKCGAxgwhoU8JIqYgUjiBXxjZMcAybdrCzFYsB4uxyky9ircmi/hQOYHDE4WTFgfO/w/TEJACbj6AIkAliUfBA+W8AIvvQQ5wEjCFODrTQXZGYqogUchD+cAhi7IO0oSIWpiKZEJvy69/cnDrRmWuVllO+Z+ux+uB8daO0m3aLroVh2JdpQfxrQhWUq0T523VnuguRgcE4f4X9Iy1ZpcRIj0PghNKkAhvIodIdwmQUAWFaEpUDsLx+4bIXxZ3OvdM380MpB2XQMz3cTEAbt9wEYwaRMaxAOYByHxtYg/0uquBWMADJr0agWgInfQGEA8+c088cvShFwFDiKV4CROI/Q54nsB18Km+IAJv+MiuN5IDQCWBQDYLOv1ZyI1Y6CbFpuXZCdCgH42Uz4ylrAeDJudkHyZNxwQbIFbKNyAHaqpi1g+xOogS9TqpnH9hN0KafUPmffdl2/a4sBL5QAKwVFnZTbSq4EcHH7/cq0bamVPGB9voc3u6MqZ9EWIx49mfIn0QJWFqPeCgBY6P4EK0X6kuPQZLZtOSKutZc/x3NuEsJ6fYHI8nqGAxg0cS/QKryk+JwAQAJoJhXAZJ8VAbAwy5O0AIq+FPAk7k9x3SoDhhxZW+k7hs32UDk5rrAkTi6A+Z9VMhdZmf4ARQCLAgCjRKzG/XiCE7EShKmBlk4TA8YuSJEJ3yRizWfCd5NxGwvYJs2Tcdc2gBFgpRCW1WNcn/XnXXrOU/cbuHoqo64NJS3PsaVTWpffpwYATDx4eJ5BeiDTP+G2tnlbqU3+G+WHkXAxeRIXThaAiXOsHoAV70tpReBjANjoGGQVEIMB0OY5Ny+ESZiQFsRwAOOX9OS9pPx9R+3VATDus0AQkPFouE+ySm3WvVfOnrNnBHIv3Rvu3qNjyHtPXrcx8NxL7aR878pkrZ7zSOgececy3nnwvvLeqQaAyVk9uA+p/7gP+XrTughgUXgUpHNBUhqKRhOEb9NQWAvY6mwaCsVB+OSCtJnwL2ILGAfhT5UYsH2JAa19GqXKQJiitjqUF/z827r+yfuFznkSwAW1Jdq2QA1sURuV1M71mgAwflj4R/FJ+OIgbbHOkyl/kgCMXWbVBTAZQxbal+NNGzOBlukF4Dm3IAjzvFwCAYxf0tV6SfF5sRW0GgDmSz76CY+CLIvPEfATsr+8bv5j+K8rbRP6G6D9xGdUDcAYws7st9fxP/aurreuo4omT7V977VdUGlRXxIVJSAheGgrUQgoEU+0RMU4dmO7oi5ISAghitS0TRMSt0nbfJWEtKl5QDgS4heABBII84QEqtQH0jgBqfcfEKmOv3iYYe2zZ3ufk2Pn5tqy3XO9lrS0Z/bMnFyf6yRLe/bsGecWJLFSDlhUAVa8jHtOBRi2H70MRf4ybkTApBBrWJQE/MIpyO/GTskBg8hquviC/Q9sapu/970fuOi6YEJLLfrqU5s4FnLztQ3/lgowFz3T4FSbEYSrtoXjyecPX5KxUrRHRds0xlqKJ5kjc4UaKTO/PgNseTearbfQf+lnxefRfK2WRRSn20+2La9fz7ts6zvEOt9e0vctP+faP5t/F/4fiX8XrYSEJ1yXvzf5bvx7bp0nU/hO1w3P5fGSFK3/bJvX/nfe/juziOZKn2V1Zn/GlKy7x3pu47Jmpd89/U5aJ+Hn/v24lf/dK32G1u/t6r1+DvGV/41Y/+9O+b23/3fPP7v/3Wvr8xHb4yqidArSBFjQHLBvhHwEzHPAJAnftyAXH3lKirAWL+P2OmB6GfeXKyzAbv5KBdjNTHAFsaAJslD/y+ux9/xY6D3/rNkAa8x8Jr7Mj7b6MN6n6zCeBBhBEJuFcpI6sfZTkARBtF8J/2MVYEGuIspdxh20DpjkgIG5CNgCriKSCJheRfRkWPhcFgGLXoh1wCNgEGCohl91ARZgo7Am4kvsv9U2fvvT2HtuzAlBJbZxbizk/eU5oM8J6qcAI4jNjvpSRFCAEcSmn4KULUiPfuldkFkE7DNfj3MQYEjCt8u4ZRsyzKccMBFgqAEm4mu5ECtywLwOWHYX5KCdgqy8AKtBaK3IDy7FxlmIp7NjUdhQK4LK+qEPQsv9ifDLWLIYH5W2iLaPdhAEsaF49NHP7tizZ89OnFrbzegXBRhBbM0WJDjbBwHWnwTYp1MEzOuA+SlIEWEaAdPtR3AhfwpyjwgwjYAtfWEgpMu4Y9Uv464lAQYhFmo3JnMCbDLW/zwRG2dGQ+OMijCxmdg6k7V1TMWX9YVBxo0NtWkuBRhBbDSQlzMggitXBuIjCggKMILYii1IrYKPLUgRYJoDphGwORdgWSFWi4DN+xakCTBQkvCfDguFy7j1KqJqC7DJZs/NySS+Em8oey9/PzbeGjWKiDIxJf0ApvaY9ZPVeb7Oxse4BUkQG4iJiYk7y0D8d9cuJjyvQ4AFIQUYQbQbAdMtSOWnUiX8B7IcsDsjYLL9WCrEuvIW5NPBy1BUPwIGodVM4isI6yLAxP7jQmy8ORrAWH9zJLPKkk+Fl42/pWNCm5sjBRhBbAj8JC5OuEkdut8sn04j1vwu7e7L/n6+R4JouwyFX8b9lZAJMKkD5gIs5YB5GYq5lIQ/L/QtSIgvrQO29HktxGp3QS5WXoC91wRjHYQQC2LrIsB+90LMhNYbIxkbb4xaP6ANq+JK24XxbAzWxo0B5BYkQRAEQWyDHDDdgvQyFIiC6WXcIsBwHVG47ZXwdQsyVwnftyAtAgYRhgT8dBl3sEKslRdgJrzA2oxY8OLzKq5OjwQw5hjcHg7eT0LtdLbG1hqTb4QRMIIgCILo+FOQjceD5oB5Ev6c5YA9mATYQ8U6YJKIbwJsYfeTwSJghVOQngMWqh4Bg+Bq1meuZKILFoT908lYPzVS5Gm1q1PEmM1zW4MfY1HYOEUBRhAEQRAdnoT/mCThyzZkMAFmdcCkDMVqEbB0F2QoFGKVU5AmwFAJfyndBelbkNUtQ9GYuWICLIgV1n7941h/fQQ8LAy1RPiC+NBWa20Irbx/uf9atsbnU4ARBEEQROefgszEVzECBvopSBVg+wunIAuXcaMWmEfADkY5BakRMK0DppdxD8f/IQJWZQHWuJEEmPD9t2P9NYilMkMSVSrOwNyY9YPNvfMZqU8BRhAEQRCdjNnGY2G2UIbiCa2EnwSYJuHvT6cgPQnftiClDIUJMKuErzlg3wEHQgdcxu0CTKNfyj+eCLWJw2ASTRPPZO2eZG0M/sTlOUGs+nyePsf6FGAEQRAEsR1OQQYpxKqnIJ+QKJjUAZMtSNl+VAGWImDzD38zWBmKueUcsG+FnACT6Fdc0kr4WohVq+BXOgLWO/NOs3793dgQzrwbes49F2snC+JKKL5Q8GFOD3zSd/pYPRNtw8HmwFKAEQRBEMR2SML/uPF4TAIsWhmKWQgw24K8/aDVAfMk/FSINc6nCJjkgVkS/uLechL+khRirbgAa5gA+/vZ2HMCQumEiCghBJX1QRkDYYdD5j9Z8MHqGvWDvtZ8FGAEQRAE0cmY9TpgngNW2oLUKBgS8V2AeQ6YR8AekST8g8GS8POFWCufA3b9clMiX8La1E9UTJng+rnZ4URtpznmkzU2L6Bfmud+CjCCIAiC2B6V8CHA7C5ILcS6L5oAm9McMN+ClBwwK8bqOWAeAUMh1oW9LsAqfhm3C7DrEGDX34m1M99zoXV8OEfpm0/FVM3muA+2uLYbfti8eKMAIwiCIIjtIsA8B+yr0eqA3U51wCwHDBEwFV8WAdutVxHNew6Y1QGL+S3IyueAiQD78HJs/OF47Dk2HLqPDYEqnMQK4Y/ww4pf2+bXMVvnfnuGzUGbAowgCIIgtkUOmJ6C9AiYl6EIpQiY5n+Bfhm3irCnwmJWCf8gxJcLMHC5DMVixQVYLwRYbfJHsftVCKhXVTChHXvQlr77YJUBtH5a55S5vq5AXkVEEARBEJ0fAXMBdjtLwv+aJ+EjAd8F2IHghVj9Mu58GQrbgsxdRdQRAqzvQwiwf56PXUchno4ORRB2WGzsURtkzK3PAwvrIL5UeJkPfbFORsAIgiAIYvsIMCThWxkKiLBCDpgVYrUkfBVgfhWRRMDsLkhNwh8QhiWLgFU8Cb9PtiB/fyx2vzKkPJrZIO0u2K5XDmXtRBNlicM6B5S+P8NtWm99CjCCIAiC6PQtyFQJP7gAsyR8zwGDAJMoWMgq4XsOWMAJyFwdMD0FKZXwS4VYUYai2hGwS83uU8/GTHC9DLH0slowSjv1hcGtj1vf1rpYkzFQ56W1Q9yCXB07VyVBEARBVHML0q8i0i3IfVkOmNcB8y3I5TIUSYAhET9gC9IEWPkqoopfxt37t1PNrpcORTDkrbHkM+EFn9ryvO6XhrwPenuo+QkSNlsvlnT+/eDz4BT4AdgEb4lN/WlwAjywjs+9czO52SKTwpUgCOITdhekCDCNgGkOmNQBm9XLuC0HTBhEgM2nU5AmwCwClk5Beh2wvVkELF+INS5+6ZnpB65d2VlF9vzyh82uIxBIRwYhksQ6te/t+44MBmFujrdX9DshymA3XYDtB6dW4QvgWjF1F/bfo2DYDV5NYiveI5vguKxv9x1sMsvvAL4Wa9aK8dWfiZ+dIAiC2IItSLkPsi+rgi+UE5BpC3KfVsJ/qFgJfz4JsIXlU5BWhuLbIYuA7ZUcMC9DsfjFQ8j/GgoXjv/sVt+1i9N9137xV7WJ/3obvDjdgB/W/CX2C61vc80nbbfq9+cna22hPyffLq7zz9Y9MRa6XlSRJPa+FwfRl/Zg1vexwfyYzTf6WqX3/dki4DZbgI3fRcysJ2oZ78JdLdbeD15cae1GCDF7B5vM8juAr8WateBAi2eO7yAIgiD+z9619NZVXWFuYgcKCrnOw8FxkYrUWSdlUChtB6GjghPiPKpCA8QNkIQ8nTd5gUls82yFOu0g7aTqoCrqqOokKWlCoE14duyfEFTFUHWydr911l7+zumxuSbg1jd3LenTt/Z67WOPPt1zzj7/p3PA7rxPqgex4k3ILMD8LcjPVv1Q7CDW8qeIHioewrdPEa1N/hA+DmKlAPvWRhkdOSDNj3+eqvhFgsARZV0vMbgvBT6C/w/1Fa9rLevgA+Zrjc/9yPPGtR4wwRm2Jny/xW8+l249aCIJrJDMCTHLTcU3eK7CzIMJzqnEOl6A3ZPFU/pKYEKup/MEGP+XIcDCwsLC5t8vYOLPgE3qQaw8CV8FWPUYin7+ApYFmH0HUlE6Cf9f+VuQ/y4E2AY58/xwaqqY+ej1pOiBQFL2GMF8z8fTxCGKFPUezkLefGC6miXAdH2fh6+98XS69cBGYIOJJPi3GYv6DsZRV40L85tsjTrG6FtvxwiwuRdfxPtAT2cJMP4vQ4CFhYWFzednwPAxbhdg/BYkUNyCXC38FBGfAeNBrA+LfgvSDmLlLcgzp/amng9fg5B5TZybYPUdzQ9fRfxViyMPgAFbWw5w33pYo/B8bS/2cg/vhbjyNVGdseTSqAmj/RsAcOHbOsclc4FFWCsbLM9Y1WcNe2+zWR0owOqCYY5EWLNDBFgj/70pBFhYWFjYfH4Lkp8iMgGW34K0Z8Cq54BVBJiJLxNg+SR8P4bizMk9EDOvQMhAAH3wagL7mlwGauqxV2r+UgPjtRmcrX4T8D7kdQ45x7g2dn/x7w/JomETS8oA2P31lsNa4TnWEeinD7APYDz3bpzoRAE2S8EgwDXgPeCcIvtiaH07shMEmD8/FwIsLCwsrA0+RcST8P/rHDD8AjbpD+FTgAkfwn/IBdjUM2CjJ3dDxLyclkLIgCFmXhb4XDMnZMTBPVrHeoKwOvYiBlTnTLdXrY/x+n56zbedeCwt2rdexZJyMqbAgm8oxXOtGDY4e63YvI2ch7XPsrkd+QvYamCiRc85YBBoziBchnxGCzxY67a5Ey3Rev612c6ZQwE2AqQQYGFhYWFtIMD0Y9y8BUkBVn0L8kEpn4T/aekWpB/E+tk318roid1p6fsvTYOX0zKIHfiZzSeYAxs+eElq/V4H9jx99hKs57yZ9iCa505J994snvaW4DEwYJx9RzfXVVhfnlHJCWd36C1Ii41kcSLVesRbGWecbfl25Jez83MmZr68AFsPpBBgYWFhYe3yFmT+FJELMD8HTA9ipQCb/hkwO4h1QD7DLcjR4zshZsZlmQoexXvjSddLweprTH2r4dryZMVyzXlv4Y+J9/lcZYfP9bjWc//qHuzltVgdenLujl8+kxbtWa+g8HKBtUcxKJ4Da8zrvQ6+g+tugyiw5gzWdvpbkOVfs6Qsvr7CW3BbbkIBdg/wSQiwsLCwsDb6FJE/A1Y6hmJGAVb9GPePkh5Bob+AjR7bkZYXomYsLbsKKEMEuQ+IsueJ0XIMAmnU6sCcxRzYc8Ia20tjy3U9AziL+wLCa+P+tx57NHXvHpTu3euV0yJwFkgeF2WNGzxu7EC95xJyzOd5GsuzLR8CrGyr50gonb+5BBhfYAgBFhYWFtYmv4DZQaz8BUxPwocAs2fA/FNE9hC++DNggAow0XPAVICNHt0OQXNGDKNp+dUzABiYikHYMAY2aI/Frhg7UM8Z7IFIYg/ztk+p166lxNbr11fCFZ/Ba1j8u+HUtQsiaRdE0S4VX8YuxHLcIYDVK7wWXO/TvK7Z5/VeC8w3Ada4MbQWYHP8yaDVLa6heZMIsB4XXyHAwsLCwtr1HDB9CJ/fglQBVpwDNlm5BcmT8PELmIwe2QYRcwY47dA1Y1dPSyXOtbCP/SvgA+wls4Z9BOatoO/17Ne5V31/gPuS8963vzKUuncO1tC1c50U/i71B82vMesIxhVeSyFXrptXAuwT4OyNYI4EWPMLXsMnLYVH+wuwN1v0iAq0EGBhYWFh8+0XMD6En38Be0BUgPlbkJP+FmR/vgWpAswewof4eiat+PuLabniyosCHwLmNGOA+R4/bXXMEdVera31ek0voHN8VgkW9x6tm2Z/1tX7lp0/kbqeXSeAiiT4gPrGCTHLY43YFAPO3lMgx70v53zNuTZnngiwucc35kCgfFGMtLUAm/0bj8PA+RBgYWFhYfPyFqR9igi3H9N1BW9B6jEUgmfAVHwlfwtSBdjooafSir+NQLwY4BNYZ5aqP1P9i+ybcWYNUvExo5dz4IOvIF69DqvBGn5eM6/+kt/uTV071jlEocIITDAmALkKKcDeWj/r2N+9Y91ECLD/iQA72+YCbHi2IjMEWFhYWNj8/AVMJnkSPk7B/55c92MoVtozYDyI1W5Bjh3aCsHyAkTMCwmQXgBrMMSM+5ZLiBnU55oxrXtXWXufl2qPiSP3a73k6jxDJYc9PCe6D2st5v3dhzZJ13YIpB2DCayQgndkX9mxfWYs3P6ITBOXIgdW2Jq5LMDiF7AQYNODdu9sD50NARYWFhY2X4+hWJxvQVKAJd6C5FuQ/hD+2MEh6X3nVOp99/nUCyEDqK+AyDklyittTaCuHscaggc5zqsDecxEjc9X1OaU9wGmn8M4+6v7Lv3T4bRw2yOi6NpmwkiZoGDyOsByYPYqrMb7jL2PYM7qureFAAsBNgNm/8bje1oYAiwsLCxs/n+KiOeA8Rak/fpFAZbG9g+lle+cAk6mXgC+QYUMGDFfgwkIHUEP+KQwznqwzfCcrQnEmKvUcBbne58wV2HWlfuA218bSl3PQEhlqKjydTW+Ttkh9Gu10mX1NWiO89kHURYCLJ4BmwGtxZefsh8CLCwsLGzePwP2Hcm/gMlkzwPFW5CfLv++TJ2Ev9IE2NjwlnRXIZhOCNh8x+UTBuToW5x51rPO/GoM8PnIl+s4j3Vcc5ail/Nm3I/7WG7R/k1pwdNrpRBCTxNdylOxtcyV4tqjvcxNjzzb6rxeY8TEPHsLcuJGMFcC7Cu8hnVtKMDeb5G/5v/bEGBhYWFh7XISPm5BTuZnwCaXQYDxIXyIryfTXZePF1j5tvIJ4p3jYr6KmOOSwXrrAaPO48UMxqyfMazzPoTGmOd+tj/zOc4682t9RQy9vk/zNzvTwqfWCgCGmKr7BQMaA8C2FlubwEIMbD3eR3AWZ+iaffDjIFbaXIqZb7edAGuNQR0SAiwsLCysDc4BowDjp4hMgP2guAU5tu/x1Pe2iqZjqe+y8nOifoHLx8wnpKjjuo5L7PsciM/vm34fvyZhrryHsfVqXfV6+Tew7vbTm9OCrRRD8MHwwYCvlQVQZs4g1rdGmbVEImxt9bW5IcDMGnbL7Ybt162+B3nzCDDeUg0BFhYWFtZe54DJJG9B2se4IcDG926GOHlOIX2XwCpY3CdM0ICtRtdHBWy5Wi37vaY2L+e4PlrtIbOeqFzzbND754Npwc/WiImqR+CvVQhQxA2aK+LEVs+TK71DzGVOCzlHGC/3dbwAawAPlkTDvTew90irs7FuHgFG8RUCLCwsLKwtvwX5Xb4FiV/Axvc8lvouHk2rLh0FK46kPgghZa6VDZozHJmC93qdxxSMuc8a91mLWMHchzN4HasAXpv2cC5n12uaZ7cXYknFkXIDAANYG+BTKKmPfIFGrsu9hM2wes8brCeDQs1ndKwAo/CqP4e23vItrUHx1WL/m0eA/UEbQ4CFhYWFtZcA41uQzam3IGVs96NplQqUvx4uM3HpsKy6WI31ObOWUOGljFwfesHm6wyD+gJGP9fosfrKbMcRr+Gelrf9PK+xGa7fe/V7jI0nB2TBljUKE1glbiDOGNbMKUThoszrG1sGAJunfu71viJn9YwZOlCA2fr8LI6NuAdoGMy4pnib9a9F7S/AJoBmCLCwsLCwNrPreAbs+p33ZQF2vx5FIeO7fpL6L6poOSRAMhxO/QB8wtd1iKFWK7UZFz3mcfZV4vQtd5HxDPZcsLlYkw3irHHv6f3jXoivNcBAWgAuBJOyxgxi/gByjEMoWZ49YjwgjBlbH9nnAT6fuc4UYM2Wby1Wr+kNYETBbz7OUrDQ2lyA8biJEGBhYWFhbXoMRRZgMr7zxxAxB6X/wkGyA2Ilcy23CmuF++yp17DuAOu9JsPWh3xPzleuXJvm2ct59KfPsfeO0Z+mxhNrpPHEALgKF0u2Vqbv4qtUL8Zc31KKmc8c67lHnjnRobcgVwOi+TkCBUv7CzDxtzhDgIWFhYW19VuQ96fxZzel/rcOFPj6BfAFCCSyxokL+wU1qDvotVgzp1zFfjJn1X2uCd2H15XjXPv+jFfAa7RZ4jHfT7/V2HjchBBYMhKRBdTjD0v2Wa+o1soMfknEMXZL3q+YzbpOfgh/eI5E2DUKlnYXYHyJIARYWFhYWBvfgsSvYDK+YyMEyrD0/2U/xAnE1Vtg+P3KRFFT5hqYQ381ZvOHzWeOyD21HGeJ53ldxN2smxkqDv1vAHp+tTU1NpvwUb5l88OSOa8ZB6o19Gu1mKfsefbWZyWrBbhvp78FOQTInP3y1f4CbEQLQ4CFhYWFtbH9EwJsfPsGCJdhCJRhUZ4Z++ifh8+e7O8Thfp3+xp588Fv5bgBvq+th9inEAA9rM2zhb31eWReI8G47/Of9s4ep2EgCsLrjtItEkg+SkpQmtAg2AMgRJFQcwFKH4EbUNDQxTfgBvgI3MCGWb1dDWhZKSg4kqX5pNH72bfPTjdVfPRw+Vl5GCW/DDFodIjWg3ny0VTFGoo1jVeYcdc44xx6zG0PIs/iLu6NMZm03ul/wBqo39OIjVAL1Y7M3YC1DsiACSHEzHm8uYChWQ8n3XoMOu02EHL0Uk6FmufxHgwW57L5YKRYU+jbM3gWYt5L+zmf8iDO8Iz3sS+bRx3z45e7EcYpaXA+5t5Uoce+1RZj7ZcxT+fnQ/V9FrXts/2mdNfmOfvj2e/usKygvqDnPfb2rqxmV3P4RyM2Rm2hhZuGp/Lv4ueNJvjU0haqJ3lnIYQQh6XpbhvqPkTqlT1Gy0353fIM93A36zyn2GfMxfPy/nyvuzoraFWq8z4j87y/yxxzYZAF1EJv0PiLPqJB2UC1E0IIIYQQ/06TJMMlhBBibnwBdM9pctIBJuIAAAAASUVORK5CYII="
+                        alt="Новосибирский государственный технический университет НЭТИ"
+                    >
+                </div>
+
+                <div id="login-error" class="nstu-alert-error hidden" role="alert"></div>
+
+                <form id="nstu-login-form" class="nstu-login-form" novalidate onsubmit="handleLoginSubmit(event)">
+                    <div class="nstu-floating-group">
+                        <input
+                            id="login-username"
+                            name="username"
+                            type="text"
+                            class="nstu-form-control"
+                            placeholder="Логин"
+                            autocomplete="username"
+                            autocapitalize="none"
+                            spellcheck="false"
+                            aria-invalid="false"
+                        >
+                        <label for="login-username" class="nstu-form-label">Логин</label>
+                    </div>
+
+                    <div class="nstu-floating-group">
+                        <input
+                            id="login-password"
+                            name="password"
+                            type="password"
+                            class="nstu-form-control nstu-form-control--password"
+                            placeholder="Пароль"
+                            autocomplete="current-password"
+                            aria-invalid="false"
+                        >
+                        <label for="login-password" class="nstu-form-label">Пароль</label>
+                        <button
+                            type="button"
+                            class="nstu-form-toggle"
+                            id="login-password-toggle"
+                            aria-label="Показать пароль"
+                            title="Показать пароль"
+                            onclick="toggleLoginPassword()"
+                        >
+                            <i id="eye-icon-show" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"></path>
+                                </svg>
+                            </i>
+                            <i id="eye-icon-hide" class="hidden" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78 3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"></path>
+                                </svg>
+                            </i>
+                        </button>
+                    </div>
+
+                    <div class="nstu-login-extra">
+                        <label class="nstu-checkbox" for="login-remember">
+                            <input type="checkbox" id="login-remember" name="rememberMe">
+                            <span>Оставаться в системе</span>
+                        </label>
+                        <a class="nstu-forgot-link" href="https://id.nstu.ru/recover_password" target="_blank" rel="noopener noreferrer">Забыли пароль?</a>
+                    </div>
+
+                    <button type="submit" id="login-submit-btn" class="nstu-btn-submit" onclick="spawnLoginRipple(event)">
+                        <span class="nstu-btn-label" id="login-submit-text">Войти</span>
+                    </button>
+                </form>
+
+                <button
+                    type="button"
+                    id="authenticateWebAuthnButton"
+                    class="nstu-btn-outline"
+                    onclick="handlePasskeyStub(event)"
+                >
+                    <span class="nstu-btn-label">Использовать ключ доступа</span>
+                </button>
+
+                <div class="nstu-privacy-note">
+                    <a href="https://github.com/N3st3r/PEREg_at_NSTU_TGBot/tree/main" target="_blank" rel="noopener noreferrer">Это веб-приложение является портом официального приложения для записи на ФЗК, которое находится в боте для мессенджера MAX</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="app-shell" class="app-shell hidden">
+    <div class="site-header">
+        <div class="header-logo">
+            <svg width="28" height="28" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <mask id="mask0_1120_10421" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="42"
+                    height="42">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M42 0H0V42H42V0ZM30 12H12V30H30V12Z"
+                        fill="#D9D9D9" />
+                </mask>
+                <g mask="url(#mask0_1120_10421)">
+                    <path d="M42 0H0V42L42 0Z" fill="#C00140" />
+                    <path d="M0 42H42V0L0 42Z" fill="#0E8C59" />
+                </g>
+            </svg>
+            <span class="header-logo-title">Запись на физкультуру<span class="header-logo-suffix"> | НГТУ НЭТИ</span></span>
+        </div>
+        <div class="header-controls">
+            <button class="icon-btn" id="theme-toggle-btn" onclick="toggleTheme()" title="Сменить тему">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4C12.92 3.04 12.46 3 12 3z">
+                    </path>
+                </svg>
+            </button>
+            <div class="lang-dropdown-wrapper">
+                <button class="icon-btn" id="lang-toggle-btn" onclick="toggleLangMenu(event)">
+                    <img id="selected-flag-img" src="" class="flag-icon" alt="RU">
+                    <span id="selected-lang-code">RU</span>
+                    <span style="font-size: 9px; opacity: 0.7; margin-left: 2px;">▼</span>
+                </button>
+                <div class="lang-menu hidden" id="lang-menu"></div>
+            </div>
+
+            <div class="user-profile-wrapper">
+                <div class="user-profile" id="user-profile-btn" onclick="toggleUserMenu(event)">
+                    <div class="avatar" id="user-avatar-container">
+                        <img id="user-avatar" src=""
+                            style="display: none; width: 100%; height: 100%; object-fit: cover;">
+                        <span id="user-initials">СТ</span>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name" id="user-name">Студент</span>
+                        <span class="user-role" id="user-role">Студент</span>
+                    </div>
+                    <span class="user-dropdown-arrow"
+                        style="font-size: 10px; opacity: 0.7; margin-left: 4px; color: var(--text-main);">▼</span>
+                </div>
+
+                <div class="user-menu hidden" id="user-menu">
+                    <div class="user-profile-card">
+                        <div class="user-profile-info">
+                            <span class="user-menu-name" id="menu-user-name">Студент</span>
+                            <span class="user-menu-status" id="menu-user-status">Студент</span>
+                        </div>
+                        <div class="user-profile-status-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="9" stroke="#10B981" stroke-width="2" />
+                                <circle cx="12" cy="12" r="5" fill="#10B981" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="user-menu-divider"></div>
+                    <button class="user-menu-logout" onclick="logoutApp()">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                            <path
+                                d="m17 8-1.41 1.41L17.17 11H9v2h8.17l-1.58 1.58L17 16l4-4zM5 5h7V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h7v-2H5z">
+                            </path>
+                        </svg>
+                        <span>Выйти</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-container">
+        <div id="loader">Загрузка данных...</div>
+        <div id="main-content" style="display: none;"></div>
+    </div>
+    </div>
+
+    <div id="confirm-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h3 class="modal-title">Вы уверены, что хотите записаться?</h3>
+            <p class="modal-text">Убедитесь, что вы выбрали то, что хотели. Вам будет доступна возможность отменить свою
+                запись и сделать выбор снова.</p>
+            <div class="modal-actions">
+                <button type="button" class="btn-modal-cancel" onclick="closeConfirmModal()">Отменить</button>
+                <button type="button" class="btn-modal-confirm" id="btn-modal-submit"
+                    onclick="executeBooking()">Записаться</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="info-modal" class="modal-overlay hidden">
+        <div class="modal-card" id="info-modal-content"></div>
+    </div>
+
+    <div id="cancelModal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h3 class="modal-title">Вы уверены, что хотите отменить запись?</h3>
+            <p class="modal-text">Вам будет необходимо повторно записаться на физическую культуру</p>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeCancelModal()">Закрыть</button>
+                <button type="button" class="btn btn-danger" onclick="confirmCancellation()">Отменить запись</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="avatarModal" class="modal-overlay hidden" onclick="closeAvatarModal()">
+        <img id="avatarFullImg" src="" alt="Увеличенный аватар" class="avatar-modal-img">
+    </div>
+
+    <div id="toast-container" class="toast-container">
+        <div class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation0 MuiAlert-root MuiAlert-colorSuccess MuiAlert-outlinedSuccess MuiAlert-outlined"
+            role="alert">
+            <div class="MuiAlert-icon">
+                <svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium" focusable="false" aria-hidden="true"
+                    viewBox="0 0 24 24">
+                    <path
+                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m4.59-12.42L10 14.17l-2.59-2.58L6 13l4 4 8-8z">
+                    </path>
+                </svg>
+            </div>
+            <div class="MuiAlert-message">
+                <div id="toast-title"
+                    class="MuiTypography-root MuiTypography-h5 MuiTypography-gutterBottom MuiAlertTitle-root">Запись
+                    сохранена</div>
+                <span id="toast-subtitle" class="MuiTypography-root MuiTypography-caption">Данные успешно
+                    сохранены</span>
+            </div>
+            <div class="MuiAlert-action" onclick="hideToast()">
+                <svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium" focusable="false" aria-hidden="true"
+                    viewBox="0 0 24 24">
+                    <path
+                        d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z">
+                    </path>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <footer class="app-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <div class="footer-title" id="footer-brand-title">НГТУ НЭТИ</div>
+                <p class="footer-text">
+                    Новосибирский государственный<br>
+                    технический университет НЭТИ
+                </p>
+                <p class="footer-text copyright" id="footer-copyright">© 1994-2026</p>
+            </div>
+
+            <div class="footer-col footer-col--middle">
+                <div class="footer-title--middle">Техническая поддержка</div>
+                <p class="footer-text">Центр информатизации университета, 1 корпус, к. 306</p>
+                <div class="footer-links">
+                    <a href="tel:+73833196110" class="footer-link">319-61-10</a>
+                    <a href="mailto:support@ciu.nstu.ru" class="footer-link" id="footer-email-link">support@ciu.nstu.ru</a>
+                </div>
+            </div>
+
+            <div class="footer-col footer-col-right">
+                <a class="btn-portal" href="https://nstu.ru/" target="_blank" rel="noopener noreferrer">
+                    <span>Портал НГТУ</span>
+                    <svg class="portal-icon" focusable="false" aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3z"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+
+        const SESSION_KEY = 'nstu_physcult_session';
+
+        function getStoredSession() {
+            try {
+                const raw = sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY);
+                const parsed = raw ? JSON.parse(raw) : null;
+                return parsed && parsed.id_card ? parsed : null;
+            } catch {
+                return null;
+            }
+        }
+
+        function saveStoredSession(sessionObj, rememberMe = false) {
+            const serialized = JSON.stringify(sessionObj);
+            if (rememberMe) {
+                localStorage.setItem(SESSION_KEY, serialized);
+                sessionStorage.removeItem(SESSION_KEY);
+            } else {
+                sessionStorage.setItem(SESSION_KEY, serialized);
+                localStorage.removeItem(SESSION_KEY);
+            }
+        }
+
+        function clearStoredSession() {
+            sessionStorage.removeItem(SESSION_KEY);
+            localStorage.removeItem(SESSION_KEY);
+        }
+
+        const tg = window.Telegram ? window.Telegram.WebApp : null;
+        if (tg) {
+            tg.ready();
+            if (typeof tg.expand === 'function') tg.expand();
+        }
+
+        const API_BASE_URL = ''; // Оставьте пустым, если API и index.html работают на одном домене (к примеру на Yandex Cloud Serverless Containers)
+
+        function toggleLoginPassword() {
+            const input = document.getElementById('login-password');
+            const btn = document.getElementById('login-password-toggle');
+            const iconShow = document.getElementById('eye-icon-show');
+            const iconHide = document.getElementById('eye-icon-hide');
+            if (!input) return;
+
+            if (input.type === 'password') {
+                input.type = 'text';
+                if (iconShow) iconShow.classList.add('hidden');
+                if (iconHide) iconHide.classList.remove('hidden');
+                if (btn) {
+                    btn.setAttribute('aria-label', 'Скрыть пароль');
+                    btn.setAttribute('title', 'Скрыть пароль');
+                }
+            } else {
+                input.type = 'password';
+                if (iconShow) iconShow.classList.remove('hidden');
+                if (iconHide) iconHide.classList.add('hidden');
+                if (btn) {
+                    btn.setAttribute('aria-label', 'Показать пароль');
+                    btn.setAttribute('title', 'Показать пароль');
+                }
+            }
+        }
+
+        function spawnLoginRipple(event) {
+            const button = event.currentTarget;
+            if (!button || button.disabled) return;
+            const rect = button.getBoundingClientRect();
+            const diameter = Math.max(button.clientWidth, button.clientHeight);
+            const radius = diameter / 2;
+
+            const circle = document.createElement('span');
+            circle.className = 'nstu-ripple';
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${event.clientX - rect.left - radius}px`;
+            circle.style.top = `${event.clientY - rect.top - radius}px`;
+
+            const old = button.querySelector('.nstu-ripple');
+            if (old) old.remove();
+            button.appendChild(circle);
+            setTimeout(() => circle.remove(), 800);
+        }
+
+        function showLoginError(msg) {
+            const el = document.getElementById('login-error');
+            if (!el) return;
+            if (msg) {
+                el.textContent = msg;
+                el.classList.remove('hidden');
+            } else {
+                el.textContent = '';
+                el.classList.add('hidden');
+            }
+        }
+
+        function updateFooterMode(isLoginView) {
+            const titleEl = document.getElementById('footer-brand-title');
+            const copyEl = document.getElementById('footer-copyright');
+            const emailEl = document.getElementById('footer-email-link');
+            if (isLoginView) {
+                if (titleEl) titleEl.textContent = 'НГТУ НЭТИ';
+                if (copyEl) copyEl.textContent = '© 1994-2026';
+                if (emailEl) {
+                    emailEl.textContent = 'support@ciu.nstu.ru';
+                    emailEl.href = 'mailto:support@ciu.nstu.ru';
+                }
+            } else {
+                if (titleEl) titleEl.textContent = 'E-Services';
+                if (copyEl) copyEl.textContent = '© 2022-2026';
+                if (emailEl) {
+                    emailEl.textContent = 'e-service@ciu.nstu.ru';
+                    emailEl.href = 'mailto:e-service@ciu.nstu.ru';
+                }
+            }
+        }
+
+        function showLoginScreen(errorMsg = '') {
+            document.title = 'Вход NSTU ID';
+            const loginEl = document.getElementById('login-screen');
+            const appEl = document.getElementById('app-shell');
+            const userMenu = document.getElementById('user-menu');
+            if (userMenu) userMenu.classList.add('hidden');
+            if (appEl) appEl.classList.add('hidden');
+            if (loginEl) loginEl.classList.remove('hidden');
+            updateFooterMode(true);
+            showLoginError(errorMsg);
+        }
+
+        function showAppScreen() {
+            document.title = 'Запись на физкультуру | НГТУ НЭТИ';
+            const loginEl = document.getElementById('login-screen');
+            const appEl = document.getElementById('app-shell');
+            if (loginEl) loginEl.classList.add('hidden');
+            if (appEl) appEl.classList.remove('hidden');
+            updateFooterMode(false);
+        }
+
+        function handlePasskeyStub(event) {
+            spawnLoginRipple(event);
+            const usernameInput = document.getElementById('login-username');
+            const passwordInput = document.getElementById('login-password');
+            if (usernameInput) usernameInput.setAttribute('aria-invalid', 'false');
+            if (passwordInput) passwordInput.setAttribute('aria-invalid', 'false');
+            showLoginError(
+                'Операция с ключом доступа не была разрешена или истекло время ожидания. ' +
+                'Возможно, вы отменили запрос, слишком долго не отвечали, или данная операция ' +
+                'не разрешена в этом контексте. Пожалуйста, попробуйте ещё раз.'
+            );
+        }
+
+        async function handleLoginSubmit(event) {
+            event.preventDefault();
+            showLoginError('');
+
+            const usernameInput = document.getElementById('login-username');
+            const passwordInput = document.getElementById('login-password');
+            const rememberInput = document.getElementById('login-remember');
+            const submitBtn = document.getElementById('login-submit-btn');
+            const submitText = document.getElementById('login-submit-text');
+
+            const username = (usernameInput?.value || '').trim();
+            const password = passwordInput?.value || '';
+            const rememberMe = Boolean(rememberInput?.checked);
+
+            if (!username || !password) {
+                if (usernameInput) usernameInput.setAttribute('aria-invalid', 'true');
+                if (passwordInput) {
+                    passwordInput.value = '';
+                    passwordInput.setAttribute('aria-invalid', 'true');
+                }
+                showLoginError('Неправильное имя пользователя или пароль');
+                return;
+            }
+
+            if (usernameInput) usernameInput.setAttribute('aria-invalid', 'false');
+            if (passwordInput) passwordInput.setAttribute('aria-invalid', 'false');
+
+            submitBtn.disabled = true;
+            if (submitText) submitText.textContent = 'Вход...';
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.id_card) {
+                    if (usernameInput) usernameInput.setAttribute('aria-invalid', 'true');
+                    if (passwordInput) {
+                        passwordInput.value = '';
+                        passwordInput.setAttribute('aria-invalid', 'true');
+                    }
+
+                    const rawErr = typeof data.error === 'string' ? data.error.trim() : '';
+                    const isCredentialError =
+                        !rawErr ||
+                        /неправильное имя|неверный логин|введите логин|отклонено login2/i.test(rawErr);
+
+                    if (res.status === 400 || res.status === 401 || isCredentialError) {
+                        showLoginError('Неправильное имя пользователя или пароль');
+                    } else {
+                        showLoginError(rawErr);
+                    }
+                    return;
+                }
+
+                saveStoredSession({
+                    id_card: String(data.id_card),
+                    bearer_token: data.bearer_token || null,
+                    api_key: data.api_key || null,
+                    cookies: data.cookies || {}
+                }, rememberMe);
+
+                if (passwordInput) passwordInput.value = '';
+                showAppScreen();
+                await loadAppData();
+            } catch (err) {
+                if (passwordInput) passwordInput.value = '';
+                showLoginError('Не удалось связаться с сервером. Попробуйте ещё раз.');
+            } finally {
+                submitBtn.disabled = false;
+                if (submitText) submitText.textContent = 'Войти';
+            }
+        }
+
+        const DAY_NAMES = { 1: 'ПН', 2: 'ВТ', 3: 'СР', 4: 'ЧТ', 5: 'ПТ', 6: 'СБ' };
+        const DAY_FULL_NAMES = { 1: 'Понедельник', 2: 'Вторник', 3: 'Среда', 4: 'Четверг', 5: 'Пятница', 6: 'Суббота' };
+
+        const LESSON_TIMES = {
+            1: { start: '08:30', end: '10:00' },
+            2: { start: '10:15', end: '11:45' },
+            3: { start: '12:00', end: '13:30' },
+            4: { start: '14:00', end: '15:30' },
+            5: { start: '15:45', end: '17:15' },
+            6: { start: '17:30', end: '19:00' }
+        };
+
+        function formatTeacherName(teacher) {
+            return formatShortName(teacher);
+        }
+
+        let toastTimeout = null;
+
+        function showToast(title, subtitle, duration = 4000) {
+            const container = document.getElementById('toast-container');
+            const titleEl = document.getElementById('toast-title');
+            const subtitleEl = document.getElementById('toast-subtitle');
+
+            if (!container || !titleEl || !subtitleEl) return;
+
+            titleEl.textContent = title;
+            subtitleEl.textContent = subtitle;
+
+            container.classList.add('show');
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                hideToast();
+            }, duration);
+        }
+
+        function hideToast() {
+            const container = document.getElementById('toast-container');
+            if (container) {
+                container.classList.remove('show');
+            }
+            if (toastTimeout) {
+                clearTimeout(toastTimeout);
+                toastTimeout = null;
+            }
+        }
+
+        function makeSvgDataUri(svg) {
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.trim());
+        }
+
+        const SVG_RU = `<svg xmlns="http://www.w3.org/2000/svg" id="flag-icon-css-ru" viewBox="0 0 640 480"><g fill-rule="evenodd" stroke-width="1pt"><path fill="#fff" d="M0 0h640v480H0z"/><path fill="#0039a6" d="M0 160h640v320H0z"/><path fill="#d52b1e" d="M0 320h640v160H0z"/></g></svg>`;
+        const SVG_GB = `<svg xmlns="http://www.w3.org/2000/svg" id="flag-icon-css-gb" viewBox="0 0 640 480"><path fill="#012169" d="M0 0h640v480H0z"/><path fill="#FFF" d="M75 0l244 181L562 0h78v62L400 241l240 178v61h-80L320 301 81 480H0v-60l239-178L0 64V0h75z"/><path fill="#C8102E" d="M424 281l216 159v40L369 281h55zm-184 20l6 35L54 480H0l240-179zM640 0v3L391 191l2-44L590 0h50zM0 0l239 176h-60L0 42V0z"/><path fill="#FFF" d="M241 0v480h160V0H241zM0 160v160h640V160H0z"/><path fill="#C8102E" d="M0 193v96h640v-96H0zM273 0v480h96V0h-96z"/></svg>`;
+        const SVG_CN = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="flag-icon-css-cn" viewBox="0 0 640 480"><defs><path id="a" fill="#ffde00" d="M-.6.8L0-1 .6.8-1-.3h2z"/></defs><path fill="#de2910" d="M0 0h640v480H0z"/><use width="30" height="20" transform="matrix(71.9991 0 0 72 120 120)" xlink:href="#a"/><use width="30" height="20" transform="matrix(-12.33562 -20.5871 20.58684 -12.33577 240.3 48)" xlink:href="#a"/><use width="30" height="20" transform="matrix(-3.38573 -23.75998 23.75968 -3.38578 288 95.8)" xlink:href="#a"/><use width="30" height="20" transform="matrix(6.5991 -23.0749 23.0746 6.59919 288 168)" xlink:href="#a"/><use width="30" height="20" transform="matrix(14.9991 -18.73557 18.73533 14.99929 240 216)" xlink:href="#a"/></svg>`;
+        const SVG_UZ = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="flag-icon-css-uz" viewBox="0 0 640 480"><path fill="#1eb53a" d="M0 320h640v160H0z"/><path fill="#0099b5" d="M0 0h640v160H0z"/><path fill="#ce1126" d="M0 153.6h640v172.8H0z"/><path fill="#fff" d="M0 163.2h640v153.6H0z"/><circle cx="134.4" cy="76.8" r="57.6" fill="#fff"/><circle cx="153.6" cy="76.8" r="57.6" fill="#0099b5"/><g fill="#fff" transform="matrix(1.92 0 0 1.92 261.1 122.9)"><g id="e"><g id="d"><g id="c"><g id="b"><path id="a" d="M0-6L-1.9-.3 1 .7"/><use width="100%" height="100%" transform="scale(-1 1)" xlink:href="#a"/></g><use width="100%" height="100%" transform="rotate(72)" xlink:href="#b"/></g><use width="100%" height="100%" transform="rotate(-72)" xlink:href="#b"/><use width="100%" height="100%" transform="rotate(144)" xlink:href="#c"/></g><use width="100%" height="100%" y="-24" xlink:href="#d"/><use width="100%" height="100%" y="-48" xlink:href="#d"/></g><use width="100%" height="100%" x="24" xlink:href="#e"/><use width="100%" height="100%" x="48" xlink:href="#e"/><use width="100%" height="100%" x="-48" xlink:href="#d"/><use width="100%" height="100%" x="-24" xlink:href="#d"/><use width="100%" height="100%" x="-24" y="-24" xlink:href="#d"/></g></svg>`;
+
+        const LANG_DATA = [
+            { code: 'RU', name: 'Русский', flag: makeSvgDataUri(SVG_RU) },
+            { code: 'EN', name: 'English', flag: makeSvgDataUri(SVG_GB) },
+            { code: 'CN', name: '中文', flag: makeSvgDataUri(SVG_CN) },
+            { code: 'UZ', name: "O'zbekcha", flag: makeSvgDataUri(SVG_UZ) }
+        ];
+
+        let currentLangCode = 'RU';
+
+        function renderLangMenu() {
+            const menuEl = document.getElementById('lang-menu');
+            menuEl.innerHTML = LANG_DATA.map(item => `
+                <div class="lang-item ${item.code === currentLangCode ? 'active' : ''}" onclick="selectLanguage('${item.code}')">
+                    <img src="${item.flag}" class="flag-icon" alt="${item.code}">
+                    <span>${item.name} (${item.code})</span>
+                </div>
+            `).join('');
+
+            const selected = LANG_DATA.find(l => l.code === currentLangCode) || LANG_DATA[0];
+            document.getElementById('selected-flag-img').src = selected.flag;
+            document.getElementById('selected-lang-code').innerText = selected.code;
+        }
+
+        function toggleLangMenu(event) {
+            event.stopPropagation();
+            const menu = document.getElementById('lang-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function selectLanguage(code) {
+            const langObj = LANG_DATA.find(l => l.code === code);
+            if (!langObj) return;
+            currentLangCode = code;
+            document.getElementById('selected-flag-img').src = langObj.flag;
+            document.getElementById('selected-lang-code').innerText = langObj.code;
+            document.getElementById('lang-menu').classList.add('hidden');
+            renderLangMenu();
+        }
+
+        function toggleUserMenu(event) {
+            event.stopPropagation();
+            const userMenu = document.getElementById('user-menu');
+            if (userMenu) {
+                userMenu.classList.toggle('hidden');
+            }
+        }
+
+        function logoutApp() {
+            clearStoredSession();
+            appData = {
+                sections: [],
+                registration: null,
+                state: {
+                    sectionId: null,
+                    dayId: null,
+                    selectedTeacherId: null,
+                    selectedPairNum: null,
+                    slotId: null
+                }
+            };
+            showLoginScreen();
+        }
+
+        document.addEventListener('click', function (e) {
+            const wrapper = document.querySelector('.lang-dropdown-wrapper');
+            if (wrapper && !wrapper.contains(e.target)) {
+                document.getElementById('lang-menu').classList.add('hidden');
+            }
+            const userWrapper = document.querySelector('.user-profile-wrapper');
+            if (userWrapper && !userWrapper.contains(e.target)) {
+                const userMenu = document.getElementById('user-menu');
+                if (userMenu) userMenu.classList.add('hidden');
+            }
+        });
+
+        let activeCancelRegId = null;
+
+        let appData = {
+            sections: [],
+            registration: null,
+            state: {
+                sectionId: null,
+                dayId: null,
+                selectedTeacherId: null,
+                selectedPairNum: null,
+                slotId: null
+            }
+        };
+
+        const moonSvg = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4C12.92 3.04 12.46 3 12 3z"></path></svg>`;
+        const sunSvg = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c1.65 0 3 1.35 3 3s-1.35 3-3 3-3-1.35-3-3 1.35-3 3-3m0-2c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5M2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1m18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1M11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1m0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1M5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39.39 1.03 0 1.41s1.03.39 1.41 0z"></path></svg>`;
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            document.getElementById('theme-toggle-btn').innerHTML = newTheme === 'dark' ? sunSvg : moonSvg;
+        }
+
+        function openAvatarModal(src) {
+            if (!src) return;
+            document.getElementById('avatarFullImg').src = src;
+            document.getElementById('avatarModal').classList.remove('hidden');
+        }
+
+        function closeAvatarModal() {
+            document.getElementById('avatarModal').classList.add('hidden');
+        }
+
+        function openCancelModal(registrationId) {
+            activeCancelRegId = registrationId;
+            document.getElementById('cancelModal').classList.remove('hidden');
+        }
+
+        function closeCancelModal() {
+            activeCancelRegId = null;
+            document.getElementById('cancelModal').classList.add('hidden');
+        }
+
+        async function confirmCancellation() {
+            if (!activeCancelRegId) return;
+            const session = getStoredSession();
+            if (!session) {
+                closeCancelModal();
+                showLoginScreen('Сессия истекла. Войдите снова.');
+                return;
+            }
+
+            const regIdToCancel = Number(activeCancelRegId);
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/cancel`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        session,
+                        registration_id: regIdToCancel
+                    })
+                });
+
+                if (response.status === 401) {
+                    closeCancelModal();
+                    clearStoredSession();
+                    showLoginScreen('Сессия истекла. Войдите снова.');
+                    return;
+                }
+
+                if (response.ok) {
+                    closeCancelModal();
+                    await loadAppData();
+                    showToast('Запись отменена', 'Ваша запись была удалена');
+                } else {
+                    const data = await response.json().catch(() => ({}));
+                    alert(data.error || 'Не удалось отменить запись');
+                }
+            } catch (e) {
+                alert('Произошла ошибка при связи с сервером');
+            }
+        }
+
+        function toggleText(elementId, btn) {
+            const content = document.getElementById(elementId);
+            if (!content) return;
+            const isCollapsed = content.classList.contains('text-collapsed');
+
+            if (isCollapsed) {
+                content.classList.remove('text-collapsed');
+                btn.textContent = 'Скрыть';
+            } else {
+                content.classList.add('text-collapsed');
+                btn.textContent = 'Показать полностью';
+            }
+        }
+
+        function formatShortName(fullNameOrObj) {
+            let surname = '', name = '', patronymic = '';
+            if (typeof fullNameOrObj === 'object' && fullNameOrObj !== null) {
+                surname = fullNameOrObj.SURNAME || fullNameOrObj.LAST_NAME || fullNameOrObj.surname || fullNameOrObj.last_name || '';
+                name = fullNameOrObj.NAME || fullNameOrObj.FIRST_NAME || fullNameOrObj.name || fullNameOrObj.first_name || '';
+                patronymic = fullNameOrObj.PATRONYMIC || fullNameOrObj.MIDDLE_NAME || fullNameOrObj.patronymic || fullNameOrObj.middle_name || '';
+            } else if (typeof fullNameOrObj === 'string') {
+                const parts = fullNameOrObj.trim().split(/\s+/);
+                surname = parts[0] || '';
+                name = parts[1] || '';
+                patronymic = parts[2] || '';
+            }
+
+            if (!surname) return 'Преподаватель';
+            let res = surname;
+            if (name) res += ` ${name[0].toUpperCase()}.`;
+            if (patronymic) res += ` ${patronymic[0].toUpperCase()}.`;
+            return res;
+        }
+
+        function formatFullName(teacherObj) {
+            if (!teacherObj) return 'Преподаватель';
+            const surname = teacherObj.SURNAME || teacherObj.LAST_NAME || '';
+            const name = teacherObj.NAME || teacherObj.FIRST_NAME || '';
+            const patronymic = teacherObj.PATRONYMIC || teacherObj.MIDDLE_NAME || '';
+            return `${surname} ${name} ${patronymic}`.trim() || 'Преподаватель';
+        }
+
+        function formatStudentShortName(st) {
+            if (!st || typeof st !== 'object') return 'Студент';
+
+            const surname = String(st.SURNAME || st.surname || '').trim();
+            const name = String(st.NAME || st.name || '').trim();
+            const patronymic = String(st.PATRONYMIC || st.patronymic || '').trim();
+
+            if (surname) {
+                let res = surname;
+                if (name) res += ` ${name[0].toUpperCase()}.`;
+                if (patronymic) res += ` ${patronymic[0].toUpperCase()}.`;
+                return res;
+            }
+
+            return 'Студент';
+        }
+
+        function normalizeSectionsData(apiResult) {
+            let rawSections = [];
+
+            if (Array.isArray(apiResult)) {
+                rawSections = apiResult;
+            } else if (apiResult && typeof apiResult === 'object') {
+                if (Array.isArray(apiResult.SECTION)) {
+                    rawSections = apiResult.SECTION;
+                } else if (Array.isArray(apiResult.SECTIONS)) {
+                    rawSections = apiResult.SECTIONS;
+                } else if (Array.isArray(apiResult.sections)) {
+                    rawSections = apiResult.sections;
+                } else if (Array.isArray(apiResult.PAID_SECTIONS) || Array.isArray(apiResult.FREE_SECTIONS)) {
+                    rawSections = [...(apiResult.PAID_SECTIONS || []), ...(apiResult.FREE_SECTIONS || [])];
+                } else if (Array.isArray(apiResult.data)) {
+                    rawSections = apiResult.data;
+                } else {
+                    Object.values(apiResult).forEach(val => {
+                        if (Array.isArray(val)) rawSections.push(...val);
+                    });
+                }
+            }
+
+            rawSections = rawSections.filter(section => {
+                const secTitle = section.TITLE || section.NAME || section.SECTION_NAME || '';
+                return secTitle && secTitle.trim().toLowerCase() !== 'виктор';
+            });
+
+            return rawSections.map(sec => {
+                const secId = String(sec.ID || sec.SECTION_ID || sec.id || '');
+                const secTitle = sec.TITLE || sec.NAME || sec.SECTION_NAME || 'Секция';
+                const priceVal = sec.PRICE_PER_SEMESTER ?? sec.PRICE ?? sec.COST ?? (sec.IS_PAID ? 600 : 0);
+
+                const slots = [];
+                const teachersMapOrdered = [];
+
+                function addSlot(dayNum, lessonNum, start, end, teacherObj, places) {
+                    if (dayNum === undefined || dayNum === null || dayNum === '') return;
+                    const d = Number(dayNum);
+                    const l = Number(lessonNum || 1);
+                    const tId = Number(teacherObj?.ID_CARD || teacherObj?.ID || teacherObj?.TEACHER_ID || teacherObj?.id || 0);
+
+                    const tName = formatShortName(teacherObj);
+                    const tPost = teacherObj?.POST || 'Преподаватель';
+                    const tPhoto = teacherObj?.PHOTO || '';
+                    const tEmail = teacherObj?.EMAIL || '';
+
+                    if (tId && !teachersMapOrdered.some(t => t.id === tId)) {
+                        teachersMapOrdered.push({
+                            id: tId,
+                            name: tName,
+                            fullName: formatFullName(teacherObj),
+                            post: tPost,
+                            photo: tPhoto,
+                            email: tEmail,
+                            rawTeacher: teacherObj
+                        });
+                    }
+
+                    const timeInfo = LESSON_TIMES[l] || { start: start ? String(start).slice(0, 5) : '08:30', end: end ? String(end).slice(0, 5) : '10:00' };
+
+                    slots.push({
+                        dayNumber: d,
+                        lessonNumber: l,
+                        startTime: timeInfo.start,
+                        endTime: timeInfo.end,
+                        teacherId: tId,
+                        teacherName: tName,
+                        teacherPost: tPost,
+                        teacherPhoto: tPhoto,
+                        freePlaces: places !== undefined ? Number(places) : 0,
+                        rawTeacher: teacherObj
+                    });
+                }
+
+                const daysList = sec.AVAILABLE_DAYS || sec.DAYS || sec.SCHEDULE || [];
+                if (Array.isArray(daysList)) {
+                    daysList.forEach(item => {
+                        const dayNum = item.NUMBER ?? item.DAY_NUMBER ?? item.DAY ?? item.DAY_NUM;
+
+                        if (Array.isArray(item.TEACHERS)) {
+                            item.TEACHERS.forEach(t => {
+                                const lessons = t.LESSONS || t.SCHEDULE || [];
+                                if (Array.isArray(lessons)) {
+                                    lessons.forEach(les => {
+                                        const lesNum = les.PAIR_NUMBER ?? les.NUMBER ?? les.LESSON_NUMBER ?? les.PAIR;
+                                        const start = les.START_TIME || les.TIME_START;
+                                        const end = les.FINISH_TIME || les.TIME_END;
+                                        const places = les.AVAILABLE_PLACES ?? les.FREE_PLACES ?? les.PLACES;
+                                        addSlot(dayNum, lesNum, start, end, t, places);
+                                    });
+                                }
+                            });
+                        } else if (Array.isArray(item.LESSONS)) {
+                            item.LESSONS.forEach(les => {
+                                const lesNum = les.PAIR_NUMBER ?? les.NUMBER ?? les.LESSON_NUMBER ?? les.PAIR;
+                                const start = les.START_TIME || les.TIME_START;
+                                const end = les.FINISH_TIME || les.TIME_END;
+                                if (Array.isArray(les.TEACHERS)) {
+                                    les.TEACHERS.forEach(t => addSlot(dayNum, lesNum, start, end, t, t.AVAILABLE_PLACES ?? les.AVAILABLE_PLACES));
+                                } else {
+                                    addSlot(dayNum, lesNum, start, end, les.TEACHER || item.TEACHER, les.AVAILABLE_PLACES ?? les.FREE_PLACES);
+                                }
+                            });
+                        }
+                    });
+                }
+
+                const teachersList = sec.TEACHERS || sec.teachers || [];
+                if (Array.isArray(teachersList)) {
+                    teachersList.forEach(t => {
+                        const lessons = t.LESSONS || t.SCHEDULE || t.DAYS || [];
+                        if (Array.isArray(lessons)) {
+                            lessons.forEach(l => {
+                                const dayNum = l.DAY_NUMBER ?? l.DAY ?? l.DAY_NUM ?? l.NUMBER;
+                                const lesNum = l.PAIR_NUMBER ?? l.LESSON_NUMBER ?? l.NUMBER ?? l.PAIR;
+                                const start = l.START_TIME || l.TIME_START;
+                                const end = l.FINISH_TIME || l.TIME_END;
+                                const places = l.AVAILABLE_PLACES ?? l.FREE_PLACES ?? l.PLACES;
+                                addSlot(dayNum, lesNum, start, end, t, places);
+                            });
+                        }
+                    });
+                }
+
+                const directSlots = sec.SLOTS || sec.slots || [];
+                if (Array.isArray(directSlots)) {
+                    directSlots.forEach(s => {
+                        addSlot(s.DAY_NUMBER || s.dayNumber || s.NUMBER, s.PAIR_NUMBER || s.LESSON_NUMBER || s.lessonNumber || s.NUMBER || s.PAIR, s.START_TIME || s.startTime, s.FINISH_TIME || s.endTime, s.TEACHER || s, s.AVAILABLE_PLACES ?? s.freePlaces);
+                    });
+                }
+
+                teachersMapOrdered.sort((a, b) => a.fullName.localeCompare(b.fullName, 'ru'));
+
+                return {
+                    ...sec,
+                    id: secId,
+                    ID: secId,
+                    NAME: secTitle,
+                    PRICE_PER_SEMESTER: priceVal,
+                    slots: slots,
+                    teachersOrdered: teachersMapOrdered
+                };
+            });
+        }
+
+        function getSelectedSection() {
+            return appData.sections.find(s => String(s.id || s.ID) === String(appData.state.sectionId));
+        }
+
+        async function init() {
+            if (window.Telegram && window.Telegram.WebApp) {
+                window.Telegram.WebApp.ready();
+            }
+
+            if (typeof renderLangMenu === 'function') {
+                renderLangMenu();
+            }
+
+            const session = getStoredSession();
+            if (!session) {
+                showLoginScreen();
+                return;
+            }
+
+            showAppScreen();
+            await loadAppData();
+        }
+
+        async function loadAppData() {
+            const session = getStoredSession();
+            if (!session) {
+                showLoginScreen();
+                return;
+            }
+
+            const loaderEl = document.getElementById('loader');
+            const mainContentEl = document.getElementById('main-content');
+            if (loaderEl) {
+                loaderEl.innerText = 'Загрузка данных...';
+                loaderEl.style.display = 'block';
+            }
+            if (mainContentEl) mainContentEl.style.display = 'none';
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/sections`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(session)
+                });
+
+                if (res.status === 401) {
+                    clearStoredSession();
+                    showLoginScreen('Сессия истекла. Войдите снова.');
+                    return;
+                }
+
+                if (!res.ok) throw new Error(`Server error: ${res.status}`);
+
+                const data = await res.json();
+                if (data && data.error) throw new Error(data.error);
+
+                const rawUserInfo = data.USER_INFO;
+                const st = Array.isArray(rawUserInfo) ? (rawUserInfo[0] || {}) : (rawUserInfo || {});
+
+                const surname = String(st.SURNAME || st.surname || st.LAST_NAME || st.last_name || '').trim();
+                const name = String(st.NAME || st.name || st.FIRST_NAME || st.first_name || '').trim();
+                const patronymic = String(st.PATRONYMIC || st.patronymic || st.MIDDLE_NAME || st.middle_name || '').trim();
+
+                let fullFio = [surname, name, patronymic].filter(Boolean).join(' ');
+
+                let formattedShortName = typeof formatStudentShortName === 'function'
+                    ? formatStudentShortName(st)
+                    : '';
+
+                const defaultNames = ['', 'Студент', 'Пользователь', 'Загрузка...'];
+
+                if (defaultNames.includes(formattedShortName)) {
+                    if (surname && name) {
+                        formattedShortName = `${surname} ${name[0]}.` + (patronymic ? ` ${patronymic[0]}.` : '');
+                    } else if (fullFio) {
+                        formattedShortName = fullFio;
+                    } else {
+                        formattedShortName = st.USERNAME || st.login || 'Студент НГТУ';
+                        fullFio = formattedShortName;
+                    }
+                }
+
+                const elementsToUpdate = {
+                    'user-name': formattedShortName,
+                    'menu-user-name': formattedShortName,
+                    'user-role': 'Студент',
+                    'menu-user-status': 'Студент'
+                };
+
+                Object.entries(elementsToUpdate).forEach(([id, val]) => {
+                    const el = document.getElementById(id);
+                    if (el) el.innerText = val;
+                });
+
+                let avatarUrl = st.PHOTO_PATH || st.photo_path || st.PHOTO || st.photo || '';
+                const studentId = st.ID || st.id || st.ID_STUDENT;
+
+                if (!avatarUrl && studentId) {
+                    avatarUrl = `https://api.ciu.nstu.ru/v2.0/student/photo/${studentId}`;
+                }
+
+                const userAvatarEl = document.getElementById('user-avatar');
+                const userInitialsEl = document.getElementById('user-initials');
+
+                const initialsText = surname && name ? (surname[0] + name[0]).toUpperCase() : 'СТ';
+
+                if (avatarUrl && userAvatarEl) {
+                    userAvatarEl.src = avatarUrl;
+                    userAvatarEl.style.display = 'block';
+                    if (userInitialsEl) userInitialsEl.style.display = 'none';
+
+                    userAvatarEl.onerror = function () {
+                        this.style.display = 'none';
+                        if (userInitialsEl) {
+                            userInitialsEl.style.display = 'flex';
+                            userInitialsEl.innerText = initialsText;
+                        }
+                    };
+                } else if (userInitialsEl) {
+                    if (userAvatarEl) userAvatarEl.style.display = 'none';
+                    userInitialsEl.style.display = 'flex';
+                    userInitialsEl.innerText = initialsText;
+                }
+
+                appData.registration = data.MY_REGISTRATION || data.REGISTRATION;
+                appData.sections = typeof normalizeSectionsData === 'function' ? normalizeSectionsData(data) : [];
+
+                if (loaderEl) loaderEl.style.display = 'none';
+                if (mainContentEl) mainContentEl.style.display = 'block';
+
+                if (appData.registration && Object.keys(appData.registration).length > 0) {
+                    renderActiveRegistration();
+                } else {
+                    renderBookingForm();
+                }
+
+            } catch (err) {
+                const loaderEl = document.getElementById('loader');
+                if (loaderEl) loaderEl.innerText = "Ошибка загрузки: " + err.message;
+            }
+        }
+
+        function renderBookingForm() {
+            const container = document.getElementById('main-content');
+            if (!container) return;
+
+            const isSectionSelected = Boolean(appData.state.sectionId);
+
+            const paidOrder = ['плавание', 'настольный теннис', 'волейбол', 'баскетбол', 'крав-мага'];
+            const freeOrder = ['лёгкая атлетика', 'футбол'];
+
+            const getOrderIndex = (name, list) => {
+                const lname = (name || '').toLowerCase();
+                const idx = list.findIndex(item => lname.includes(item));
+                return idx === -1 ? 99 : idx;
+            };
+
+            const paidSections = appData.sections
+                .filter(s => Number(s.PRICE_PER_SEMESTER || 0) > 0)
+                .sort((a, b) => getOrderIndex(a.NAME || a.name, paidOrder) - getOrderIndex(b.NAME || b.name, paidOrder));
+
+            const freeSections = appData.sections
+                .filter(s => Number(s.PRICE_PER_SEMESTER || 0) === 0)
+                .sort((a, b) => getOrderIndex(a.NAME || a.name, freeOrder) - getOrderIndex(b.NAME || b.name, freeOrder));
+
+            let sectionsStepHtml = '';
+
+            if (isSectionSelected) {
+                const selectedSec = getSelectedSection();
+                sectionsStepHtml = `
+                    <h2 class="step-title">1. Направление</h2>
+                    <div class="step-subtitle">Выбранное направление:</div>
+                    
+                    <div class="radio-grid">${selectedSec ? renderSectionRadio(selectedSec) : ''}</div>
+                `;
+            } else {
+                const paidRadios = paidSections.map(s => renderSectionRadio(s)).join('');
+                const freeRadios = freeSections.map(s => renderSectionRadio(s)).join('');
+
+                sectionsStepHtml = `
+                    <h2 class="step-title">1. Направление</h2>
+                    <div class="step-subtitle">Выберите понравившееся направление</div>
+                    
+                    ${paidSections.length > 0 ? `
+                        <div class="price-category">Платные, 600 ₽ / семестр</div>
+                        <div class="radio-grid">${paidRadios}</div>
+                    ` : ''}
+
+                    ${freeSections.length > 0 ? `
+                        <div class="price-category" style="margin-top: 20px;">Бесплатные</div>
+                        <div class="radio-grid">${freeRadios}</div>
+                    ` : ''}
+
+                    <div class="disclaimer-text">
+                        Обращаем внимание, что занятия в секциях начальной спортивной подготовки по атлетизму, настольному теннису, плаванию, фит-аэробике, крав-мага, волейболу и баскетболу проводятся в рамках платных дополнительных образовательных программ (<a href="https://ciu.nstu.ru/student_study/files/sport/doc-1-6.pdf" target="_blank" rel="noopener noreferrer" class="teacher-link">договор-оферта</a>). Занятия в этих секциях засчитываются как учебные при условии сдачи контрольных и зачетных требований.
+                    </div>
+                `;
+            }
+
+            const daysStepHtml = renderDaysStep();
+            const teachersStepHtml = renderTeachersStep();
+
+            const isSubmitDisabled = !(
+                appData.state.sectionId &&
+                appData.state.dayId &&
+                appData.state.selectedTeacherId &&
+                appData.state.selectedPairNum
+            );
+
+            container.innerHTML = `
+                <div class="top-info">
+                    <div>
+                        <h1 class="page-title">Запись на физкультуру</h1>
+                        <div class="health-group">Ваша группа по здоровью: Основная</div>
+                    </div>
+                    <div class="deadline-badge">
+                        Необходимо записаться до <span class="deadline-badge-date">8 сентября 2026, 23:59</span> <!-- Менять дату в зависимости от семестра, а также год -->
+                    </div>
+                </div>
+
+                <div class="main-card">
+                    <div class="step-section">
+                        ${sectionsStepHtml}
+                    </div>
+
+                    <div class="step-section">
+                        ${daysStepHtml}
+                    </div>
+
+                    <div class="step-section">
+                        ${teachersStepHtml}
+                    </div>
+                </div>
+
+                <div class="action-card">
+                    <button type="button" class="btn-submit" id="btn-submit" ${isSubmitDisabled ? 'disabled' : ''} onclick="openConfirmModal()">
+                        Записаться
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderSectionRadio(sec) {
+
+            const id = String(sec.ID || sec.id);
+            const isChecked = String(appData.state.sectionId) === id;
+
+            return `
+                <label class="radio-item">
+                    <input type="radio" name="section" value="${id}" ${isChecked ? 'checked' : ''} onclick="selectSection('${id}')">
+                    <div class="custom-radio"></div>
+                    <div class="radio-content">
+                        <span class="radio-title">${sec.NAME || sec.name}</span>
+                        <a href="#" class="radio-link" onclick="event.preventDefault(); openInfoModal('${id}');">Подробнее</a>
+                    </div>
+                </label>
+            `;
+
+        }
+
+        function openInfoModal(sectionId) {
+            const sec = appData.sections.find(s => String(s.id || s.ID) === String(sectionId));
+            if (!sec) return;
+
+            const modalContent = document.getElementById('info-modal-content');
+            let detailsHtml = '';
+            let contactsPhraseHtml = '';
+            const name = sec.NAME || sec.name || '';
+            const lowerName = name.toLowerCase();
+
+            if (lowerName.includes('теннис')) {
+                detailsHtml = `
+    <p><strong>О специализации:</strong><br>
+    на занятиях ФК по специализации «Настольный теннис» Вы:<br>
+    - получите представление о настольном теннисе как о виде спорта, знания по судейству и опыт участия в соревнованиях внутри учебных групп;<br>
+    - усовершенствуете навыки игры в настольный теннис;<br>
+    - повысите уровень физической подготовленности по основным физическим качествам средствами настольного тенниса.</p>
+    <p><strong>Место занятий:</strong> проспект Карла Маркса 35/1, Спортивный комплекс НГТУ, зал фехтования к. 101.</p>
+    <p><strong>Требования к компетенциям и особенности записи:</strong><br>
+    Для записи вам необходимы минимальные навыки игры в настольный теннис и отсутствие противопоказаний к занятиям данным видом спорта.<br><br>
+    Специализация «Настольный теннис» является дополнительным видом физкультурной направленности, которая предусматривает оплату за семестр.<br>
+    <a href="https://www.nstu.ru/static_files/63323/NSTU_stoimost_uslug_UCFK_2020_2021.pdf" target="_blank" rel="noopener noreferrer" class="teacher-link">https://www.nstu.ru/static_files/63323/NSTU_stoimost_uslug_UCFK_2020_2021.pdf</a></p>
+    <p><strong>Преподаватели:</strong><br>
+    <em>доцент <a href="https://ciu.nstu.ru/kaf/persons/2948/about" target="_blank" class="teacher-link">Сулейманов Камиль Ахметович</a> (<a href="mailto:sulejmanov@corp.nstu.ru" class="teacher-link">sulejmanov@corp.nstu.ru</a>)<br>
+    ст. преподаватель <a href="https://ciu.nstu.ru/kaf/persons/2925/about" target="_blank" class="teacher-link">Гречанов Пётр Борисович</a> (<a href="mailto:grechanov@corp.nstu.ru" class="teacher-link">grechanov@corp.nstu.ru</a>)<br>
+    ст. преподаватель <a href="https://ciu.nstu.ru/kaf/persons/2949/about" target="_blank" class="teacher-link">Сурнов Владимир Петрович</a> (<a href="mailto:surnov@corp.nstu.ru" class="teacher-link">surnov@corp.nstu.ru</a>)</em></p>
+`;
+                contactsPhraseHtml = 'По всем вопросам обращаться к руководителю отделения: ст. преподаватель <a href="https://ciu.nstu.ru/kaf/persons/20436/about" target="_blank" class="teacher-link">Гусева Марина Анатольевна</a><br><a href="mailto:m.guseva@corp.nstu.ru" class="teacher-link">m.guseva@corp.nstu.ru</a>';
+            } else if (lowerName.includes('волейбол')) {
+                detailsHtml = `
+    <p><strong>О специализации:</strong><br>
+    на занятиях ФК по специализации «Волейбол» Вы:<br>
+    - получите представление о волейболе как о виде спорта, знания по основам занятий данным видом спорта, навыки по судейству.<br>
+    - усовершенствуете навыки игры в волейбол;<br>
+    - повысите уровень физической подготовленности по основным физическим качествам средствами волейбола.</p>
+    <p><strong>Место занятий:</strong> Блюхера 34, Дворец спорта НГТУ, игровая площадка (волейбольная).</p>
+    <p><strong>Требования к компетенциям и особенности записи:</strong><br>
+    Для записи вам необходимы минимальные навыки игры в волейбол и огромное желание научится. Специализация «Волейбол» является дополнительным видом физкультурной направленности, которая предусматривает оплату за семестр.<br>
+    <a href="https://www.nstu.ru/static_files/63323/NSTU_stoimost_uslug_UCFK_2020_2021.pdf" target="_blank" rel="noopener noreferrer" class="teacher-link">https://www.nstu.ru/static_files/63323/NSTU_stoimost_uslug_UCFK_2020_2021.pdf</a></p>
+    <p><strong>Преподаватели:</strong><br>
+    <em>ст. преподаватель <a href="https://ciu.nstu.ru/kaf/persons/20436/about" target="_blank" class="teacher-link">Гусева Марина Анатольевна</a> (руководитель отделения) (<a href="mailto:m.guseva@corp.nstu.ru" class="teacher-link">m.guseva@corp.nstu.ru</a>)<br>
+    зав.каф.ФВ <a href="https://ciu.nstu.ru/kaf/persons/2956/about" target="_blank" class="teacher-link">Климов Владимир Михайлович</a> (<a href="mailto:v.klimov@corp.nstu.ru" class="teacher-link">v.klimov@corp.nstu.ru</a>)</em></p>
+`;
+                contactsPhraseHtml = 'По всем вопросам обращаться к руководителю отделения!';
+            } else if (lowerName.includes('баскетбол')) {
+                detailsHtml = `
+    <p><strong>О специализации:</strong><br>
+    на занятиях ФК по специализации «Баскетбол» Вы:<br>
+    - получите представление о баскетболе как о виде спорта, знания по основам судейства;<br>
+    - усовершенствуете навыки игры в баскетбол;<br>
+    - повысите уровень физической подготовленности по основным физическим качествам средствами баскетбола.</p>
+    <p><strong>Место занятий:</strong> Блюхера 34, Дворец спорта НГТУ, игровая площадка (баскетбольная).</p>
+    <p><strong>Требования к компетенциям и особенности записи:</strong><br>
+    Студент должен обладать минимальными знаниями и умениями игры в баскетбол. Специализация «Баскетбол» является дополнительным видом физкультурной направленности, которая предусматривает оплату за семестр.<br>
+    <a href="https://www.nstu.ru/static_files/63323/NSTU_stoimost_uslug_UCFK_2020_2021.pdf" target="_blank" rel="noopener noreferrer" class="teacher-link">https://www.nstu.ru/static_files/63323/NSTU_stoimost_uslug_UCFK_2020_2021.pdf</a></p>
+    <p><strong>Преподаватели:</strong><br>
+    <em>ст. преподаватель <a href="https://ciu.nstu.ru/kaf/persons/22213/about" target="_blank" class="teacher-link">Герасимов Константин Александрович</a> (<a href="mailto:k.gerasimov@corp.nstu.ru" class="teacher-link">k.gerasimov@corp.nstu.ru</a>)</em></p>
+`;
+                contactsPhraseHtml = 'По всем вопросам обращаться к преподавателю по корпоративной почте!';
+            } else if (lowerName.includes('плаван')) {
+                detailsHtml = `
+    <p><strong>О специализации:</strong><br>
+    на занятиях ФК по специализации «Плавание» Вы:<br>
+    - получите представление о плавании как о виде спорта, знания по технике безопасности в бассейнe;<br>
+    - сформируете навыки техники различных видов плавания (брасс, кроль и др.);<br>
+    - повысите уровень физической подготовленности по основным физическим качествам средствами плавания.</p>
+    <p><strong>Место занятий:</strong> проспект Карла Маркса 35/1, Спортивный комплекс НГТУ, бассейн.</p>
+    <p><strong>Требования к компетенциям и особенности записи:</strong><br>
+    Особых требований к компетенциям занимающихся нет. Если вы плавать не умеете, вам необходимо это отметить при записи.<br>
+    Отделение «Плавание» является дополнительным видом физкультурной направленности, которая предусматривает оплату за семестр, исключение составляет пара на 8.30, она является бесплатной!<br><br>
+    <a href="https://www.nstu.ru/static_files/63323/NSTU_stoimost_uslug_UCFK_2020_2021.pdf" target="_blank" rel="noopener noreferrer" class="teacher-link">https://www.nstu.ru/static_files/63323/NSTU_stoimost_uslug_UCFK_2020_2021.pdf</a></p>
+    <p><strong>Преподаватели:</strong><br>
+    <em>ст. преподаватель <a href="https://ciu.nstu.ru/kaf/persons/2922/about" target="_blank" class="teacher-link">Васильева Ирина Анатольевна</a> (руководитель отделения) (<a href="mailto:i.vasileva@corp.nstu.ru" class="teacher-link">i.vasileva@corp.nstu.ru</a>)<br>
+    ст. преподаватель <a href="https://ciu.nstu.ru/kaf/persons/2927/about" target="_blank" class="teacher-link">Герасимов Сергей Николаевич</a> (<a href="mailto:gerasimov@corp.nstu.ru" class="teacher-link">gerasimov@corp.nstu.ru</a>)<br>
+    ст. преподаватель <a href="https://ciu.nstu.ru/kaf/persons/36185/about" target="_blank" class="teacher-link">Ходакова Татьяна Аркадьевна</a> (<a href="mailto:xodakova@corp.nstu.ru" class="teacher-link">xodakova@corp.nstu.ru</a>)<br>
+    ст. преподаватель <a href="https://ciu.nstu.ru/kaf/persons/2958/about" target="_blank" class="teacher-link">Опарина Людмила Анатольевна</a> (<a href="mailto:oparina@corp.nstu.ru" class="teacher-link">oparina@corp.nstu.ru</a>)<br>
+    ст. преподаватель <a href="https://ciu.nstu.ru/kaf/persons/2959/about" target="_blank" class="teacher-link">Зырянова Альмира Каримовна</a> (<a href="mailto:zyryanova@corp.nstu.ru" class="teacher-link">zyryanova@corp.nstu.ru</a>)<br>
+    ст. преподаватель <a href="https://ciu.nstu.ru/kaf/persons/2955/about" target="_blank" class="teacher-link">Зуева Марина Викторовна</a> (<a href="mailto:zueva@corp.nstu.ru" class="teacher-link">zueva@corp.nstu.ru</a>)<br>
+    ст. преподаватель <a href="https://ciu.nstu.ru/kaf/persons/2925/about" target="_blank" class="teacher-link">Гречанов Пётр Борисович</a> (<a href="mailto:grechanov@corp.nstu.ru" class="teacher-link">grechanov@corp.nstu.ru</a>)<br>
+    ст. преподаватель <a href="https://ciu.nstu.ru/kaf/persons/2939/about" target="_blank" class="teacher-link">Макарова Виктория Николаевна</a> (<a href="mailto:makarova@corp.nstu.ru" class="teacher-link">makarova@corp.nstu.ru</a>)<br>
+    ст. преподаватель <a href="https://ciu.nstu.ru/kaf/persons/2934/about" target="_blank" class="teacher-link">Кернер Валентина Робертовна</a> (<a href="mailto:kerner@corp.nstu.ru" class="teacher-link">kerner@corp.nstu.ru</a>)<br>
+    ст. преподаватель <a href="https://ciu.nstu.ru/kaf/persons/3161/about" target="_blank" class="teacher-link">Попелюх Вера Павловна</a> (<a href="mailto:v.popelyux@corp.nstu.ru" class="teacher-link">v.popelyux@corp.nstu.ru</a>)<br>
+    ст. преподаватель <a href="https://ciu.nstu.ru/kaf/persons/85923/about" target="_blank" class="teacher-link">Приходько Антон Юрьевич</a> (<a href="mailto:a.yu.prixodko@corp.nstu.ru" class="teacher-link">a.yu.prixodko@corp.nstu.ru</a>)</em></p>
+`;
+                contactsPhraseHtml = 'По всем вопросам обращаться к руководителю отделения!';
+            } else if (lowerName.includes('крав') || lowerName.includes('мага')) {
+                detailsHtml = `
+    <p><strong>О специализации:</strong><br>
+    на занятиях ФК по специализации самооборона и рукопашный бой «Крав-мага» Вы:<br>
+    - получите представление о личной безопасности, разберёте типовые ситуации, связанные с нападением одного и группы вооружённых и не вооружённых агрессоров, с которыми вы можете столкнуться на улице;<br>
+    - сформируете навыки ударной техники (руками, ногами, локтями, коленями), освоите приёмы самозащиты от атак и угроз ножом, защиты от захватов (за руки, одежду и волосы) в различных положениях (спереди, сбоку, сзади; сидя, стоя, лёжа);<br>
+    - приобретёте психологическую уверенность в себе, сформируете навыки уверенного поведения в конфликтных ситуациях.</p>
+    <p><strong>Место занятий:</strong> К. Маркса, 20, Спортивный комплекс «Богатырь», зал 209 (зал борьбы).</p>
+    <p><strong>Требования к компетенциям и особенности записи:</strong><br>
+    У вас должна быть основная медицинская группа, не должно быть противопоказаний к кувыркам и падениям.<br><br>
+    Специализация «Крав-мага» является дополнительным видом физкультурной направленности, которая предусматривает оплату за семестр.<br>
+    <a href="https://www.nstu.ru/static_files/63323/NSTU_stoimost_uslug_UCFK_2020_2021.pdf" target="_blank" rel="noopener noreferrer" class="teacher-link">https://www.nstu.ru/static_files/63323/NSTU_stoimost_uslug_UCFK_2020_2021.pdf</a><br><br>
+    Для более глубокого понимания предмета рекомендуем ознакомиться с <a href="https://elibrary.nstu.ru/source?id=79586" target="_blank" class="teacher-link">пособием</a> Зуев П. Е., Пересадина Е. Е., Кокшаров М. И. Физическая культура. Крав-мага.</p>
+    <p><strong>Преподаватели:</strong><br>
+    <em>ст. преподаватель <a href="https://ciu.nstu.ru/kaf/persons/22130/about" target="_blank" class="teacher-link">Зуев Павел Евгеньевич</a> (<a href="mailto:zuev@corp.nstu.ru" class="teacher-link">zuev@corp.nstu.ru</a>)</em></p>
+`;
+                contactsPhraseHtml = '';
+            } else if (lowerName.includes('атлетик') || lowerName.includes('легк')) {
+                detailsHtml = `
+    <p><strong>О специализации:</strong><br>
+    на занятиях ФК по специализации «Лёгкая атлетика» Вы:<br>
+    - получите представление о легкой атлетике как о виде спорта, знания по основам занятий данным видом спорта, навыки по организации самостоятельных занятий, а также по некоторым практическим вопросам общей теории ФК и С;<br>
+    - сформируете навыки техники бега на различные дистанции (короткие, средние, длинные);<br>
+    - повысите уровень физической подготовленности по основным физическим качествам легкой атлетики.</p>
+    <p><strong>Место занятий:</strong> Блюхера 34, Дворец спорта НГТУ, беговая дорожка.</p>
+    <p><strong>Требования к компетенциям и особенности записи:</strong><br>
+    Особых требований к компетенциям занимающихся нет (исключение составляет состояние здоровья).<br>
+    Студенты 2 курса вам необходимо записаться к одному преподавателю на 2 занятия в неделю!</p>
+    <p><strong>Преподаватели:</strong><br>
+    <em>ст. преподаватель <a href="https://ciu.nstu.ru/kaf/persons/43841/about" target="_blank" class="teacher-link">Пересадина Екатерина Евгеньевна</a> (руководитель отделения) (<a href="mailto:peresadina@corp.nstu.ru" class="teacher-link">peresadina@corp.nstu.ru</a>)<br>
+    доцент <a href="https://ciu.nstu.ru/kaf/persons/22119/about" target="_blank" class="teacher-link">Забелина Лариса Геннадьевна</a> (<a href="mailto:zabelina@corp.nstu.ru" class="teacher-link">zabelina@corp.nstu.ru</a>)<br>
+    доцент <a href="https://ciu.nstu.ru/kaf/persons/54446/about" target="_blank" class="teacher-link">Тертычный Алексей Владимирович</a> (<a href="mailto:tertychnyj@corp.nstu.ru" class="teacher-link">tertychnyj@corp.nstu.ru</a>)<br>
+    ст. преподаватель <a href="https://ciu.nstu.ru/kaf/persons/2928/about" target="_blank" class="teacher-link">Гудков Анатолий Фёдорович</a> (<a href="mailto:gudkov@corp.nstu.ru" class="teacher-link">gudkov@corp.nstu.ru</a>)<br>
+    ст. преподаватель <a href="https://ciu.nstu.ru/kaf/persons/2960/about" target="_blank" class="teacher-link">Косарев Владимир Алексеевич</a> (<a href="mailto:kosarev@corp.nstu.ru" class="teacher-link">kosarev@corp.nstu.ru</a>)<br>
+    ст. преподаватель <a href="https://ciu.nstu.ru/kaf/persons/77281/about" target="_blank" class="teacher-link">Кобелева Елена Григорьевна</a> (<a href="mailto:e.kobeleva@corp.nstu.ru" class="teacher-link">e.kobeleva@corp.nstu.ru</a>)<br>
+    ст. преподаватель <a href="https://ciu.nstu.ru/kaf/persons/88463/about" target="_blank" class="teacher-link">Колмогоров Алексей Борисович</a> (<a href="mailto:kolmogorov@corp.nstu.ru" class="teacher-link">kolmogorov@corp.nstu.ru</a>)</em></p>
+`;
+                contactsPhraseHtml = 'По всем вопросам обращаться к руководителю отделения!';
+            } else if (lowerName.includes('футбол') || lowerName.includes('футб')) {
+                detailsHtml = `
+    <p><strong>О специализации:</strong><br>
+    на занятиях ФК по специализации «Футбол» Вы:<br>
+    - получите представление о футболе как о виде спорта, знания по судейству;<br>
+    - усовершенствуете навыки игры в футбол;<br>
+    - повысите уровень физической подготовленности по основным физическим качествам средствами футбола;<br>
+    <strong>!!!занятия проводятся в течение всего года на открытом воздухе.</strong></p>
+    <p><strong>Место занятий:</strong> Блюхера 34, открытая площадка по мини-футболу.</p>
+    <p><strong>Требования к компетенциям и особенности записи:</strong><br>
+    Для записи вам необходимы минимальные навыки игры в футбол и отсутствие противопоказаний к занятиям на улице в зимний период.</p>
+    <p><strong>Преподаватели:</strong><br>
+    <em>преподаватель <a href="https://ciu.nstu.ru/kaf/persons/42961/about" target="_blank" class="teacher-link">Зайцев Александр Петрович</a> (<a href="mailto:a.p.zajcev@corp.nstu.ru" class="teacher-link">a.p.zajcev@corp.nstu.ru</a>)<br>
+    преподаватель <a href="https://ciu.nstu.ru/kaf/persons/85923/about" target="_blank" class="teacher-link">Приходько Антон Юрьевич</a> (<a href="mailto:a.yu.prixodko@corp.nstu.ru" class="teacher-link">a.yu.prixodko@corp.nstu.ru</a>)</em></p>
+`;
+                contactsPhraseHtml = 'По всем вопросам обращаться к руководителю отделения:<br>ст. преподаватель <a href="https://ciu.nstu.ru/kaf/persons/20436/about" target="_blank" class="teacher-link">Гусева Марина Анатольевна</a> (руководитель отделения)<br><a href="mailto:m.guseva@corp.nstu.ru" class="teacher-link">m.guseva@corp.nstu.ru</a>';
+            } else {
+                detailsHtml = `<p><strong>Описание секции:</strong> ${sec.DESCRIPTION || sec.INFO || 'Информация о секции уточняется.'}</p>`;
+                contactsPhraseHtml = 'По всем вопросам обращаться к руководителю отделения!';
+            }
+
+            const isCurrentSelected = String(appData.state.sectionId) === String(sectionId);
+
+            const modalButtonsHtml = isCurrentSelected ? `
+        <button type="button" class="btn-modal-cancel" onclick="closeInfoModal()">Закрыть</button>
+        <button type="button" class="btn-danger" style="background: var(--accent-red); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; flex: 1;" onclick="deselectSectionFromModal('${sectionId}')">Отменить выбор</button>
+    ` : `
+        <button type="button" class="btn-modal-cancel" onclick="closeInfoModal()">Закрыть</button>
+        <button type="button" class="btn-modal-confirm" onclick="selectSectionFromModal('${sectionId}')">Выбрать</button>
+    `;
+
+            modalContent.innerHTML = `
+        <h3 class="modal-title">${name}</h3>
+        <div class="modal-text" style="max-height: 60vh; overflow-y: auto;">
+            ${detailsHtml}
+            ${contactsPhraseHtml ? `<p style="margin-top: 16px;">${contactsPhraseHtml}</p>` : ''}
+        </div>
+        <div class="modal-actions">
+            ${modalButtonsHtml}
+        </div>
+    `;
+            document.getElementById('info-modal').classList.remove('hidden');
+        }
+
+        function closeInfoModal() {
+            document.getElementById('info-modal').classList.add('hidden');
+        }
+
+        function selectSectionFromModal(sectionId) {
+            selectSection(sectionId);
+            closeInfoModal();
+        }
+
+        function deselectSectionFromModal(sectionId) {
+            appData.state.sectionId = null;
+            appData.state.dayId = null;
+            appData.state.selectedTeacherId = null;
+            appData.state.selectedPairNum = null;
+            appData.state.slotId = null;
+            closeInfoModal();
+            renderBookingForm();
+        }
+
+        function renderDaysStep() {
+            const section = getSelectedSection();
+            if (!section) {
+                return `
+                    <h2 class="step-title">2. День посещения занятий</h2>
+                    <div class="step-subtitle">Доступно после выбора направления</div>
+                `;
+            }
+
+            const availableDays = [...new Set(section.slots.map(s => s.dayNumber))].filter(Boolean).sort((a, b) => a - b);
+
+            if (availableDays.length === 0) {
+                return `
+                    <h2 class="step-title">2. День посещения занятий</h2>
+                    <div class="step-subtitle error">Нет доступных дней для записи в данную секцию</div>
+                `;
+            }
+
+            const daysHtml = availableDays.map(dayNum => {
+                const isChecked = appData.state.dayId === dayNum;
+                return `
+                    <label class="radio-item">
+                        <input type="radio" name="day" value="${dayNum}" ${isChecked ? 'checked' : ''} onchange="selectDay(${dayNum})">
+                        <div class="custom-radio"></div>
+                        <span class="radio-title">${DAY_NAMES[dayNum] || ('День ' + dayNum)}</span>
+                    </label>
+                `;
+            }).join('');
+
+            return `
+                <h2 class="step-title">2. День посещения занятий</h2>
+                <div class="step-subtitle">${appData.state.dayId ? 'Выбранный день посещения занятий:' : 'Выберите день посещения занятий:'}</div>
+                <div class="days-grid">${daysHtml}</div>
+            `;
+        }
+
+        function renderTeachersStep() {
+            if (!appData.state.sectionId) {
+                return `
+                    <h2 class="step-title">3. Пара и преподаватель</h2>
+                    <div class="step-subtitle">Доступно после выбора направления и дня</div>
+                `;
+            }
+
+            if (!appData.state.dayId) {
+                return `
+                    <h2 class="step-title">3. Пара и преподаватель</h2>
+                    <div class="step-subtitle">Доступно после выбора дня посещения занятий</div>
+                `;
+            }
+
+            const section = getSelectedSection();
+            if (!section) return '';
+
+            const daySlots = section.slots.filter(s => s.dayNumber === appData.state.dayId);
+
+            if (daySlots.length === 0) {
+                return `
+                    <h2 class="step-title">3. Пара и преподаватель</h2>
+                    <div class="step-subtitle error">Нет доступных пар в выбранный день</div>
+                `;
+            }
+
+            const teachersMap = {};
+            daySlots.forEach(slot => {
+                const tId = String(slot.teacherId);
+                if (!teachersMap[tId]) {
+                    teachersMap[tId] = {
+                        id: slot.teacherId,
+                        name: slot.teacherName,
+                        fullName: formatFullName({ SURNAME: slot.teacherName }),
+                        post: slot.teacherPost,
+                        photo: slot.teacherPhoto,
+                        rawTeacher: slot.rawTeacher,
+                        slots: []
+                    };
+                }
+                teachersMap[tId].slots.push(slot);
+            });
+
+            Object.keys(teachersMap).forEach(tKey => {
+                const found = (section.teachersOrdered || []).find(t => String(t.id) === tKey);
+                if (found) {
+                    teachersMap[tKey].fullName = found.fullName;
+                    if (found.rawTeacher) {
+                        teachersMap[tKey].rawTeacher = found.rawTeacher;
+                    }
+                }
+            });
+
+            let sortedTeacherKeys = Object.keys(teachersMap).sort((a, b) => {
+                return teachersMap[a].fullName.localeCompare(teachersMap[b].fullName, 'ru');
+            });
+
+            if (appData.state.slotId && appData.state.selectedTeacherId) {
+                sortedTeacherKeys = sortedTeacherKeys.filter(tKey => String(tKey) === String(appData.state.selectedTeacherId));
+            }
+
+            const teachersColumnsHtml = sortedTeacherKeys.map(tKey => {
+                const teacher = teachersMap[tKey];
+                let teacherSlots = teacher.slots.sort((a, b) => a.lessonNumber - b.lessonNumber);
+
+                if (appData.state.slotId) {
+                    teacherSlots = teacherSlots.filter(s => `${s.teacherId}_${s.lessonNumber}` === appData.state.slotId);
+                }
+
+                const slotsHtml = teacherSlots.map(slot => {
+                    const slotKey = `${slot.teacherId}_${slot.lessonNumber}`;
+                    const isChecked = appData.state.slotId === slotKey;
+                    const times = LESSON_TIMES[slot.lessonNumber] || { start: slot.startTime, end: slot.endTime };
+
+                    return `
+                        <label class="slot-radio-item">
+                            <input type="radio" name="slot" value="${slotKey}" ${isChecked ? 'checked' : ''} onclick="selectSlot('${slotKey}', ${slot.teacherId}, ${slot.lessonNumber})">
+                            <div class="custom-radio"></div>
+                            <div class="slot-info-box">
+                                <div class="slot-title">№${slot.lessonNumber} · ${times.start} – ${times.end}</div>
+                                <div class="slot-places">${slot.freePlaces} мест</div>
+                            </div>
+                        </label>
+                    `;
+                }).join('');
+
+                const teacherDisplayName = formatShortName(teacher.rawTeacher || teacher.fullName || teacher.name);
+
+                return `
+                    <div class="teacher-column">
+                        <div class="teacher-profile-head">
+                            ${teacher.photo ? `<img src="${teacher.photo}" class="teacher-avatar-sm" onclick="openAvatarModal(this.src)">` : `<div class="teacher-avatar-sm" style="display:flex;align-items:center;justify-content:center;font-size:12px;color:#71717a;">ФЗК</div>`}
+                            <div>
+                                <div class="teacher-name-sm">${teacherDisplayName}</div>
+                                <div class="teacher-post-sm">${teacher.post}</div>
+                            </div>
+                        </div>
+                        <div class="slot-radio-list">
+                            ${slotsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            return `
+                <h2 class="step-title">3. Пара и преподаватель</h2>
+                <div class="step-subtitle">${appData.state.slotId ? 'Выбранные пара и преподаватель:' : 'Выберите пару и преподавателя:'}</div>
+                <div class="teachers-grid">${teachersColumnsHtml}</div>
+            `;
+        }
+
+        function selectSection(id) {
+            if (String(appData.state.sectionId) === String(id)) {
+                appData.state.sectionId = null;
+            } else {
+                appData.state.sectionId = String(id);
+            }
+            appData.state.dayId = null;
+            appData.state.selectedTeacherId = null;
+            appData.state.selectedPairNum = null;
+            appData.state.slotId = null;
+            renderBookingForm();
+        }
+
+        function selectDay(dayNum) {
+            appData.state.dayId = Number(dayNum);
+            appData.state.selectedTeacherId = null;
+            appData.state.selectedPairNum = null;
+            appData.state.slotId = null;
+            renderBookingForm();
+        }
+
+        function selectSlot(slotKey, teacherId, pairNum) {
+            if (appData.state.slotId === slotKey) {
+                appData.state.slotId = null;
+                appData.state.selectedTeacherId = null;
+                appData.state.selectedPairNum = null;
+            } else {
+                appData.state.slotId = slotKey;
+                appData.state.selectedTeacherId = Number(teacherId);
+                appData.state.selectedPairNum = Number(pairNum);
+            }
+            renderBookingForm();
+        }
+
+        function updateSubmitButton() {
+            const btn = document.getElementById('btn-submit');
+            if (btn) {
+                btn.disabled = !(
+                    appData.state.sectionId &&
+                    appData.state.dayId &&
+                    appData.state.selectedTeacherId &&
+                    appData.state.selectedPairNum
+                );
+            }
+        }
+
+        function openConfirmModal() {
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+        }
+
+        async function executeBooking() {
+            if (!appData.state.sectionId || !appData.state.dayId || !appData.state.selectedTeacherId || !appData.state.selectedPairNum) {
+                return;
+            }
+
+            const session = getStoredSession();
+            if (!session) {
+                closeConfirmModal();
+                showLoginScreen('Сессия истекла. Войдите снова.');
+                return;
+            }
+
+            const btn = document.getElementById('btn-modal-submit');
+            btn.innerText = "Загрузка...";
+            btn.disabled = true;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/book`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        session,
+                        day_number: Number(appData.state.dayId),
+                        teacher_id: Number(appData.state.selectedTeacherId),
+                        pair_number: Number(appData.state.selectedPairNum),
+                        section_id: Number(appData.state.sectionId)
+                    })
+                });
+
+                if (response.status === 401) {
+                    closeConfirmModal();
+                    clearStoredSession();
+                    showLoginScreen('Сессия истекла. Войдите снова.');
+                    return;
+                }
+
+                const result = await response.json().catch(() => ({}));
+                closeConfirmModal();
+
+                if (response.ok) {
+                    appData.state = {
+                        sectionId: null,
+                        dayId: null,
+                        selectedTeacherId: null,
+                        selectedPairNum: null,
+                        slotId: null
+                    };
+                    await loadAppData();
+                    showToast('Запись сохранена', 'Данные успешно сохранены');
+                } else {
+                    alert(result.error || result.text || 'Не удалось выполнить запись');
+                }
+            } catch (e) {
+                closeConfirmModal();
+                alert('Произошла ошибка при связи с сервером');
+            } finally {
+                btn.innerText = "Записаться";
+                btn.disabled = false;
+            }
+        }
+
+        function getSectionDetails(secName) {
+            const sName = (secName || '').toLowerCase();
+
+            if (sName.includes('плаван')) {
+                return {
+                    location: 'Учебно-спортивный оздоровительный центр (ул. Проспект Карла Маркса, 35/1, плавательный бассейн).',
+                    mapUrl: 'https://2gis.ru/novosibirsk/firm/141265769361622?m=82.902726%2C54.988601%2F16.33',
+                    shortDesc: 'на занятиях ФК по специализации «Плавание» Вы:...',
+                    fullHtml: `
+                        <p style="margin: 0 0 12px 0;"><strong>О специализации:</strong><br>
+                        на занятиях ФК по специализации «Плавание» Вы:<br>
+                        - получите представление о плавании как о виде спорта, знания по технике безопасности в бассейне;<br>
+                        - сформируете навыки техники различных видов плавания (брасс, кроль и др.);<br>
+                        - повысите уровень физической подготовленности по основным физическим качествам средствами плавания.</p>
+
+                        <p style="margin: 0 0 12px 0;"><strong>Места занятий:</strong> проспект Карла Маркса 35/1, Спортивный комплекс НГТУ, бассейн.</p>
+
+                        <p style="margin: 0 0 12px 0;"><strong>Требования к компетенциям и особенности записи:</strong><br>
+                        Особых требований к компетенциям занимающихся нет. Если вы плавать не умеете, вам необходимо это отметить при записи.<br>
+                        Отделение «Плавание» является дополнительным видом физкультурной направленности, которая предусматривает оплату за семестр, исключение составляет пара на 8.30, она является бесплатной!</p>
+
+                        <p style="margin: 0 0 16px 0;"><a href="https://www.nstu.ru/static_files/63323/NSTU_stoimost_uslug_UCFK_2020_2021.pdf" target="_blank" class="green-link">https://www.nstu.ru/static_files/63323/NSTU_stoimost_uslug_UCFK_2020_2021.pdf</a></p>
+
+                        <p style="margin: 0 0 12px 0;"><strong>Преподаватели:</strong><br>
+                        ст. преподаватель <a href="#" class="green-link">Васильева Ирина Анатольевна</a> (руководитель отделения)<br>
+                        <a href="mailto:i.vasileva@corp.nstu.ru" class="green-link">i.vasileva@corp.nstu.ru</a><br>
+                        ст. преподаватель <a href="#" class="green-link">Герасимов Сергей Николаевич</a><br>
+                        <a href="mailto:gerasimov@corp.nstu.ru" class="green-link">gerasimov@corp.nstu.ru</a><br>
+                        ст. преподаватель <a href="#" class="green-link">Ходакова Татьяна Аркадьевна</a><br>
+                        <a href="mailto:xodakova@corp.nstu.ru" class="green-link">xodakova@corp.nstu.ru</a><br>
+                        ст. преподаватель <a href="#" class="green-link">Опарина Людмила Анатольевна</a><br>
+                        <a href="mailto:oparina@corp.nstu.ru" class="green-link">oparina@corp.nstu.ru</a><br>
+                        ст. преподаватель <a href="#" class="green-link">Зырянова Альмира Каримовна</a><br>
+                        <a href="mailto:zyryanova@corp.nstu.ru" class="green-link">zyryanova@corp.nstu.ru</a><br>
+                        ст. преподаватель <a href="#" class="green-link">Зуевой Марине Викторовне</a><br>
+                        <a href="mailto:zueva@corp.nstu.ru" class="green-link">zueva@corp.nstu.ru</a><br>
+                        ст. преподаватель <a href="#" class="green-link">Гречанов Пётр Борисович</a><br>
+                        <a href="mailto:grechanov@corp.nstu.ru" class="green-link">grechanov@corp.nstu.ru</a><br>
+                        ст. преподаватель <a href="#" class="green-link">Макарова Виктория Николаевна</a><br>
+                        <a href="mailto:makarova@corp.nstu.ru" class="green-link">makarova@corp.nstu.ru</a><br>
+                        ст. преподаватель <a href="#" class="green-link">Кернер Валентина Робертовна</a><br>
+                        <a href="mailto:kerner@corp.nstu.ru" class="green-link">kerner@corp.nstu.ru</a><br>
+                        ст. преподаватель <a href="#" class="green-link">Попелюх Вера Павловна</a><br>
+                        <a href="mailto:v.popelyux@corp.nstu.ru" class="green-link">v.popelyux@corp.nstu.ru</a><br>
+                        ст. преподаватель <a href="#" class="green-link">Приходько Антон Юрьевич</a><br>
+                        <a href="mailto:a.yu.prixodko@corp.nstu.ru" class="green-link">a.yu.prixodko@corp.nstu.ru</a></p>
+
+                        <p style="margin-top: 16px;">По всем вопросам обращаться к руководителю отделения!</p>
+                    `
+                };
+            } else if (sName.includes('атлетик') || sName.includes('легк') || sName.includes('лёгк')) {
+                return {
+                    location: 'Дворец Спорта (ул. Блюхера, 34, беговая дорожка).',
+                    mapUrl: 'https://2gis.ru/novosibirsk/firm/141265770906626?m=82.901944%2C54.988924%2F17.04',
+                    shortDesc: 'на занятиях ФК по специализации «Лёгкая атлетика» Вы:...',
+                    fullHtml: `
+                <p style="margin: 0 0 12px 0;"><strong>О специализации:</strong><br>
+                на занятиях ФК по специализации «Лёгкая атлетика» Вы:<br>
+                - получите представление о легкой атлетике как о виде спорта, знания по основам занятий данным видом спорта, навыки по организации самостоятельных занятий, а также по некоторым практическим вопросам общей теории ФК и С;<br>
+                - сформируете навыки техники бега на различные дистанции (короткие, средние, длинные);<br>
+                - повысите уровень физической подготовленности по основным физическим качествам средствами легкой атлетики.</p>
+
+                <p style="margin: 0 0 12px 0;"><strong>Места занятий:</strong> Блюхера 34, Дворец спорта НГТУ, беговая дорожка.</p>
+
+                <p style="margin: 0 0 12px 0;"><strong>Требования к компетенциям и особенности записи:</strong><br>
+                Особых требований к компетенциям занимающихся нет (исключение составляет состояние здоровья).<br>
+                Студенты 2 курса вам необходимо записаться к одному преподавателю на 2 занятия в неделю!</p>
+
+                <p style="margin: 0 0 12px 0;"><strong>Преподаватели:</strong><br>
+                ст. преподаватель <a href="#" target="_blank" class="green-link">Пересадина Екатерина Евгеньевна</a> (руководитель отделения)<br>
+                <a href="mailto:peresadina@corp.nstu.ru" class="green-link">peresadina@corp.nstu.ru</a><br>
+                доцент <a href="#" target="_blank" class="green-link">Забелина Лариса Геннадьевна</a><br>
+                <a href="mailto:zabelina@corp.nstu.ru" class="green-link">zabelina@corp.nstu.ru</a><br>
+                доцент <a href="#" target="_blank" class="green-link">Тертычный Алексей Владимирович</a><br>
+                <a href="mailto:tertychnyj@corp.nstu.ru" class="green-link">tertychnyj@corp.nstu.ru</a><br>
+                ст. преподаватель <a href="#" target="_blank" class="green-link">Гудков Анатолий Фёдорович</a><br>
+                <a href="mailto:gudkov@corp.nstu.ru" class="green-link">gudkov@corp.nstu.ru</a><br>
+                ст. преподаватель <a href="#" target="_blank" class="green-link">Косарев Владимир Алексеевич</a><br>
+                <a href="mailto:kosarev@corp.nstu.ru" class="green-link">kosarev@corp.nstu.ru</a><br>
+                ст. преподаватель <a href="#" target="_blank" class="green-link">Кобелева Елена Григорьевна</a><br>
+                <a href="mailto:e.kobeleva@corp.nstu.ru" class="green-link">e.kobeleva@corp.nstu.ru</a><br>
+                ст. преподаватель <a href="#" target="_blank" class="green-link">Колмогоров Алексей Борисович</a><br>
+                <a href="mailto:kolmogorov@corp.nstu.ru" class="green-link">kolmogorov@corp.nstu.ru</a></p>
+
+                <p style="margin-top: 16px;">По всем вопросам обращаться к руководителю отделения!</p>
+            `
+                };
+            } else if (sName.includes('футбол')) {
+                return {
+                    location: 'Дворец Спорта (ул. Блюхера, 34, футбольная площадка).',
+                    mapUrl: 'https://2gis.ru/novosibirsk/firm/141265770906626/82.901916%2C54.989152?m=82.903247%2C54.989074%2F17.92',
+                    shortDesc: 'на занятиях ФК по специализации «Футбол» Вы:...',
+                    fullHtml: `
+                <p style="margin: 0 0 12px 0;"><strong>О специализации:</strong><br>
+                на занятиях ФК по специализации «Футбол» Вы:<br>
+                - получите представление о футболе как о виде спорта, знания по судейству;<br>
+                - усовершенствуете навыки игры в футбол;<br>
+                - повысите уровень физической подготовленности по основным физическим качествам средствами футбола;<br>
+                !!!занятия проводятся в течение всего года на открытом воздухе.</p>
+
+                <p style="margin: 0 0 12px 0;"><strong>Место занятий:</strong> Блюхера 34, открытая площадка по мини-футболу.</p>
+
+                <p style="margin: 0 0 12px 0;"><strong>Требования к компетенциям и особенности записи:</strong><br>
+                Для записи вам необходимы минимальные навыки игры в футбол и отсутствие противопоказаний к занятиям на улице в зимний период.</p>
+
+                <p style="margin: 0 0 12px 0;"><strong>Преподаватели:</strong><br>
+                преподаватель <a href="#" target="_blank" class="green-link">Зайцев Александр Петрович</a><br>
+                <a href="mailto:a.p.zajcev@corp.nstu.ru" class="green-link">a.p.zajcev@corp.nstu.ru</a><br>
+                преподаватель <a href="#" target="_blank" class="green-link">Приходько Антон Юрьевич</a><br>
+                <a href="mailto:a.yu.prixodko@corp.nstu.ru" class="green-link">a.yu.prixodko@corp.nstu.ru</a></p>
+
+                <p style="margin-top: 16px;">По всем вопросам обращаться к руководителю отделения: ст. преподаватель <a href="#" target="_blank" class="green-link">Гусева Марина Анатольевна</a> (руководитель отделения)<br>
+                <a href="mailto:m.guseva@corp.nstu.ru" class="green-link">m.guseva@corp.nstu.ru</a></p>
+            `
+                };
+            } else if (sName.includes('теннис')) {
+                return {
+                    location: 'Учебно-спортивный оздоровительный центр (ул. Проспект Карла Маркса, 35/1, зал № 101).',
+                    mapUrl: 'https://2gis.ru/novosibirsk/firm/141265769361622?m=82.902726%2C54.988601%2F16.33',
+                    shortDesc: 'на занятиях ФК по специализации «Настольный теннис» Вы:...',
+                    fullHtml: `
+                        <p style="margin: 0 0 12px 0;"><strong>О специализации:</strong><br>
+                        на занятиях ФК по специализации «Настольный теннис» Вы:<br>
+                        - получите представление о настольном теннисе как о виде спорта, знания по судейству и опыт участия в соревнованиях внутри учебных групп;<br>
+                        - усовершенствуете навыки игры в настольный теннис;<br>
+                        - повысите уровень физической подготовленности по основным физическим качествам средствами настольного тенниса.</p>
+
+                        <p style="margin: 0 0 12px 0;"><strong>Места занятий:</strong> проспект Карла Маркса 35/1, Спортивный комплекс НГТУ, зал фехтования к. 101.</p>
+
+                        <p style="margin: 0 0 12px 0;"><strong>Требования к компетенциям и особенности записи:</strong><br>
+                        Для записи вам необходимы минимальные навыки игры в настольный теннис и отсутствие противопоказаний к занятиям данным видом спорта.<br><br>
+                        Специализация «Настольный теннис» является дополнительным видом физкультурной направленности, которая предусматривает оплату за семестр. <a href="https://www.nstu.ru/static_files/63323/NSTU_stoimost_uslug_UCFK_2020_2021.pdf" target="_blank" class="green-link">https://www.nstu.ru/static_files/63323/NSTU_stoimost_uslug_UCFK_2020_2021.pdf</a></p>
+
+                        <p style="margin: 0 0 12px 0;"><strong>Преподаватели:</strong><br>
+                        доцент <a href="#" class="green-link">Сулейманов Камиль Ахметович</a><br>
+                        <a href="mailto:sulejmanov@corp.nstu.ru" class="green-link">sulejmanov@corp.nstu.ru</a><br>
+                        ст. преподаватель <a href="#" class="green-link">Гречанов Пётр Борисович</a><br>
+                        <a href="mailto:grechanov@corp.nstu.ru" class="green-link">grechanov@corp.nstu.ru</a><br>
+                        ст. преподаватель <a href="#" class="green-link">Сурнов Владимир Петрович</a><br>
+                        <a href="mailto:surnov@corp.nstu.ru" class="green-link">surnov@corp.nstu.ru</a></p>
+
+                        <p style="margin-top: 16px;">По всем вопросам обращаться к руководителю отделения: ст. преподаватель <a href="#" class="green-link">Гусева Марина Анатольевна</a><br>
+                        <a href="mailto:m.guseva@corp.nstu.ru" class="green-link">m.guseva@corp.nstu.ru</a></p>
+                    `
+                };
+            } else if (sName.includes('волейбол')) {
+                return {
+                    location: 'Дворец Спорта (ул. Блюхера, 34, волейбольная площадка).',
+                    mapUrl: 'https://2gis.ru/novosibirsk/firm/141265770906626?m=82.901944%2C54.988924%2F16.21',
+                    shortDesc: 'на занятиях ФК по специализации «Волейбол» Вы:...',
+                    fullHtml: `
+                        <p style="margin: 0 0 12px 0;"><strong>О специализации:</strong><br>
+                        на занятиях ФК по специализации «Волейбол» Вы:<br>
+                        - получите представление о волейболе как о виде спорта, знания по основам занятий данным видом спорта, навыки по судейству.<br>
+                        - усовершенствуете навыки игры в волейбол;<br>
+                        - повысите уровень физической подготовленности по основным физическим качествам средствами волейбола.</p>
+
+                        <p style="margin: 0 0 12px 0;"><strong>Места занятий:</strong> Блюхера 34, Дворец спорта НГТУ, игровая площадка (волейбольная).</p>
+
+                        <p style="margin: 0 0 12px 0;"><strong>Требования к компетенциям и особенности записи:</strong><br>
+                        Для записи вам необходимы минимальные навыки игры в волейбол и огромное желание научиться. Специализация «Волейбол» является дополнительным видом физкультурной направленности, которая предусматривает оплату за семестр.<br>
+                        <a href="https://www.nstu.ru/static_files/63323/NSTU_stoimost_uslug_UCFK_2020_2021.pdf" target="_blank" class="green-link">https://www.nstu.ru/static_files/63323/NSTU_stoimost_uslug_UCFK_2020_2021.pdf</a></p>
+
+                        <p style="margin: 0 0 12px 0;"><strong>Преподаватели:</strong><br>
+                        ст. преподаватель <a href="#" class="green-link">Гусева Марина Анатольевна</a> (руководитель отделения)<br>
+                        <a href="mailto:m.guseva@corp.nstu.ru" class="green-link">m.guseva@corp.nstu.ru</a><br>
+                        зав.каф.ФВ <a href="#" class="green-link">Климов Владимир Михайлович</a><br>
+                        <a href="mailto:v.klimov@corp.nstu.ru" class="green-link">v.klimov@corp.nstu.ru</a></p>
+
+                        <p style="margin-top: 16px;">По всем вопросам обращаться к руководителю отделения!</p>
+                    `
+                };
+            } else if (sName.includes('баскетбол')) {
+                return {
+                    location: 'Дворец Спорта (ул. Блюхера, 34, баскетбольная площадка).',
+                    mapUrl: 'https://2gis.ru/novosibirsk/firm/141265770906626?m=82.901944%2C54.988924%2F16.21',
+                    shortDesc: 'на занятиях ФК по специализации «Баскетбол» Вы:...',
+                    fullHtml: `
+                        <p style="margin: 0 0 12px 0;"><strong>О специализации:</strong><br>
+                        на занятиях ФК по специализации «Баскетбол» Вы:<br>
+                        - получите представление о баскетболе как о виде спорта, знания по основам судейства;<br>
+                        - усовершенствуете навыки игры в баскетбол;<br>
+                        - повысите уровень физической подготовленности по основным физическим качествам средствами баскетбола.</p>
+
+                        <p style="margin: 0 0 12px 0;"><strong>Места занятий:</strong> Блюхера 34, Дворец спорта НГТУ, игровая площадка (баскетбольная).</p>
+
+                        <p style="margin: 0 0 12px 0;"><strong>Требования к компетенциям и особенности записи:</strong><br>
+                        Студент должен обладать минимальными знаниями и умениями игры в баскетбол. Специализация «Баскетбол» является дополнительным видом физкультурной направленности, которая предусматривает оплату за семестр.<br>
+                        <a href="https://www.nstu.ru/static_files/63323/NSTU_stoimost_uslug_UCFK_2020_2021.pdf" target="_blank" class="green-link">https://www.nstu.ru/static_files/63323/NSTU_stoimost_uslug_UCFK_2020_2021.pdf</a></p>
+
+                        <p style="margin: 0 0 12px 0;"><strong>Преподаватели:</strong><br>
+                        ст. преподаватель <a href="#" class="green-link">Герасимов Константин Александрович</a><br>
+                        <a href="mailto:k.gerasimov@corp.nstu.ru" class="green-link">k.gerasimov@corp.nstu.ru</a></p>
+
+                        <p style="margin-top: 16px;">По всем вопросам обращаться к преподавателю по корпоративной почте!</p>
+                    `
+                };
+            } else if (sName.includes('крав') || sName.includes('мага')) {
+                return {
+                    location: 'Спорткомплекс "Богатырь" (ул. Проспект Карла Маркса, 20 к2а, зал №209).',
+                    mapUrl: 'https://2gis.ru/novosibirsk/firm/70000001034987625/82.906168%2C54.986624?floor=1&m=82.906527%2C54.986277%2F19.31',
+                    shortDesc: 'на занятиях ФК по специализации самооборона и рукопашный бой...',
+                    fullHtml: `
+                        <p style="margin: 0 0 12px 0;"><strong>О специализации:</strong><br>
+                        на занятиях ФК по специализации самооборона и рукопашный бой «Крав-мага» Вы:<br>
+                        - получите представление о личной безопасности, разберёте типовые ситуации, связанные с нападением одного и группы вооружённых и не вооружённых агрессоров, с которыми вы можете столкнуться на улице;<br>
+                        - сформируете навыки ударной техники (руками, ногами, локтями, коленями), освоите приёмы самозащиты от атак и угроз ножом, защиты от захватов (за руки, одежду и волосы) в различных положениях (спереди, сбоку, сзади; сидя, стоя, лёжа);<br>
+                        - приобретёте психологическую уверенность в себе, сформируете навыки уверенного поведения в конфликтных ситуациях.</p>
+
+                        <p style="margin: 0 0 12px 0;"><strong>Места занятий:</strong> К. Маркса, 20, Спортивный комплекс «Богатырь», зал 209 (зал борьбы).</p>
+
+                        <p style="margin: 0 0 12px 0;"><strong>Требования к компетенциям и особенности записи:</strong><br>
+                        У вас должна быть основная медицинская группа, не должно быть противопоказаний к кувыркам и падениям.<br><br>
+                        Специализация «Крав-мага» является дополнительным видом физкультурной направленности, которая предусматривает оплату за семестр.<br>
+                        <a href="https://www.nstu.ru/static_files/63323/NSTU_stoimost_uslug_UCFK_2020_2021.pdf" target="_blank" class="green-link">https://www.nstu.ru/static_files/63323/NSTU_stoimost_uslug_UCFK_2020_2021.pdf</a></p>
+
+                        <p style="margin: 0 0 12px 0;">Для более глубокого понимания предмета рекомендуем ознакомиться с <a href="https://elibrary.nstu.ru/source?id=79586" target="_blank" class="green-link">пособием</a> Зуев П. Е., Пересадина Е. Е., Кокшаров М. И. Физическая культура. Крав-мага</p>
+
+                        <p style="margin: 0 0 12px 0;"><strong>Преподаватели:</strong><br>
+                        ст. преподаватель <a href="#" class="green-link">Зуев Павел Евгеньевич</a><br>
+                        <a href="mailto:zuev@corp.nstu.ru" class="green-link">zuev@corp.nstu.ru</a></p>
+                    `
+                };
+            } else {
+                return {
+                    location: 'Спортивный комплекс НГТУ.',
+                    mapUrl: 'https://2gis.ru/novosibirsk/firm/141265769361622',
+                    shortDesc: 'на занятиях физической культурой по выбранному направлению...',
+                    fullHtml: `
+                        <p style="margin: 0 0 12px 0;"><strong>О специализации:</strong><br>
+                        на занятиях физической культурой по выбранному направлению вы освоите необходимые практические навыки, улучшите уровень физической подготовленности и изучите профильные элементы дисциплины.</p>
+
+                        <p style="margin: 0 0 12px 0;"><strong>Места занятий:</strong> Спортивный комплекс НГТУ.</p>
+
+                        <p style="margin: 0 0 12px 0;"><strong>Требования к компетенциям и особенности записи:</strong><br>
+                        Особых требований к компетенциям занимающихся нет.</p>
+                    `
+                };
+            }
+        }
+
+        function renderActiveRegistration() {
+            const container = document.getElementById('main-content');
+            const reg = appData.registration;
+
+            const dayNum = reg.DAY_NUMBER;
+            const dayTitle = DAY_FULL_NAMES[dayNum] || 'День';
+            const lesson = reg.LESSON || {};
+            const pairNum = lesson.NUMBER || lesson.PAIR_NUMBER || '';
+            const times = LESSON_TIMES[pairNum] || { start: (lesson.START_TIME || '').slice(0, 5), end: (lesson.FINISH_TIME || '').slice(0, 5) };
+
+            let freePlacesText = '5 свободных мест осталось';
+            if (reg.AVAILABLE_PLACES !== undefined && reg.AVAILABLE_PLACES !== null) {
+                if (Number(reg.AVAILABLE_PLACES) === 0) {
+                    freePlacesText = 'Свободные места закончились';
+                } else {
+                    freePlacesText = `${reg.AVAILABLE_PLACES} свободных мест осталось`;
+                }
+            }
+
+            const teacher = reg.TEACHER || {};
+            const tName = formatFullName(teacher);
+            const tPost = teacher.POST || 'Преподаватель';
+            const tEmail = teacher.EMAIL || '';
+            const tPhoto = teacher.PHOTO || 'avatar.jpg';
+
+            const tId = teacher.ID || teacher.PERSON_ID || teacher.id;
+            const tUrl = teacher.URL || teacher.PROFILE_URL || (tId && `https://ciu.nstu.ru/kaf/persons/${tId}/about`);
+
+            const section = reg.SECTION || {};
+            const price = section.PRICE_PER_SEMESTER ? `${section.PRICE_PER_SEMESTER} ₽ / семестр` : 'Бесплатно';
+            const secName = section.NAME || '';
+            const regId = reg.ID || reg.REGISTRATION_ID || (section && section.ID) || 0;
+
+            const details = getSectionDetails(secName);
+
+            container.innerHTML = `
+                <div class="top-info">
+                    <div style="width: 100%;">
+                        <div class="success-tag">Вы записаны!</div>
+                        <h1 class="success-day">${dayTitle}</h1>
+                        <div class="success-meta"><span>Пара №${pairNum} · ${times.start} – ${times.end}</span><span>${freePlacesText}</span></div>
+                        
+                        <div class="teacher-card teacher-box">
+                            <img src="${tPhoto}" alt="Аватар" class="teacher-avatar teacher-photo" onclick="openAvatarModal(this.src)">
+                            <div class="teacher-info">
+                                <div class="teacher-name" style="font-weight: 700; font-size: 15px; color: var(--text-main);">${tName}</div>
+                                <div class="teacher-role" style="font-size: 13px; color: var(--text-sub); margin-top: 2px;">${tPost}</div>
+                                <a href="${tUrl}" target="_blank" class="green-link" style="font-size: 13px; display: inline-block; margin-top: 4px;">Страница преподавателя</a>
+                                <div class="contact-label" style="font-size: 12px; color: var(--text-sub); margin-top: 6px;">Контактные данные:</div>
+                                <a href="mailto:${tEmail || 'k.gerasimov@corp.nstu.ru'}" class="green-link" style="font-size: 13px; display: inline-block; margin-top: 2px;">${tEmail || 'k.gerasimov@corp.nstu.ru'}</a>
+                            </div>
+                        </div>
+
+                        <p style="font-size: 14px; line-height: 1.5; margin: 16px 0 8px 0; color: var(--text-main);">
+                            Вам необходимо посещать занятия по физической культуре в указанное время.
+                        </p>
+                        <p style="font-size: 14px; line-height: 1.5; margin: 0 0 16px 0; color: var(--text-main);">
+                            Место проведения: ${details.location}
+                        </p>
+
+                        <a href="${details.mapUrl}" target="_blank" class="btn-how-to-get">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;">
+                                <g clip-path="url(#clip0_2gis)">
+                                    <g clip-path="url(#clip1_2gis)">
+                                        <path d="M24 0H0V24H24V0Z" fill="#19AA1E"></path>
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M0 0H24V7.875L0 4.125V0Z" fill="#FFB919"></path>
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M0 21.375L24 17.625V24H0V21.375Z" fill="#82D714"></path>
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M0 3.65039L8.3772 4.95959C9.42 4.29959 10.6608 3.93779 12 3.93779C13.8546 3.93779 15.5208 4.63199 16.734 5.85119C16.8864 6.00479 17.031 6.16559 17.166 6.33299L24 7.40099V8.34899L17.8602 7.39019C18.3197 8.26852 18.5605 9.24473 18.5622 10.236C18.5622 11.5218 18.2748 12.804 17.6802 14.091L17.6622 14.13L17.4102 14.6712H16.8126C15.5796 14.6712 14.7618 15.0396 14.2272 15.6936C13.8072 16.2066 13.5648 16.8984 13.4832 17.6532L13.4802 17.6772L13.4682 17.7972L13.4634 17.85L13.4538 17.952C13.4263 18.2369 13.4053 18.5223 13.3908 18.8082L24 17.1504V18.0996L0 21.8496V20.9004L10.6212 19.2408L10.6164 19.0278L10.6146 18.9678L10.614 18.9372L10.6122 18.8892C10.6026 18.6312 10.5792 18.3 10.5414 17.8992L10.5342 17.823L10.521 17.691C10.4448 16.932 10.2054 16.2318 9.7866 15.711C9.258 15.0528 8.4474 14.679 7.2246 14.6712H6.5904L6.3378 14.13C5.7312 12.8298 5.4378 11.535 5.4378 10.236C5.4378 8.60279 6.1002 7.02359 7.2666 5.85119C7.3002 5.81699 7.3338 5.78399 7.3686 5.75099L0 4.59899V3.65039Z" fill="white"></path>
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 4.875C15.3504 4.875 17.625 7.4538 17.625 10.236C17.625 11.3532 17.3814 12.5154 16.8126 13.734C13.5156 13.734 12.702 16.0944 12.5478 17.58L12.5382 17.679C12.4934 18.1034 12.4632 18.5293 12.4476 18.9558L11.5548 19.095V19.0662C11.5512 18.7302 11.5188 18.2586 11.4588 17.6514L11.4564 17.625C11.3142 16.143 10.5174 13.7334 7.1874 13.7334C6.6186 12.5154 6.375 11.3532 6.375 10.236C6.375 7.4538 8.649 4.875 12 4.875Z" fill="#0070CC"></path>
+                                    </g>
+                                </g>
+                                <defs>
+                                    <clipPath id="clip0_2gis"><rect width="24" height="24" rx="6" fill="white"></rect></clipPath>
+                                    <clipPath id="clip1_2gis"><rect width="24" height="24" fill="white"></rect></clipPath>
+                                </defs>
+                            </svg>
+                            <span>Как добраться</span>
+                        </a>
+
+                        <div class="discipline-section" style="margin-top: 16px;">
+                            <h3 style="margin: 0 0 4px 0; font-size: 20px;">${secName}</h3>
+                            <div style="font-size: 14px; color: var(--text-sub); margin-bottom: 12px;">${price}</div>
+                            
+                            <div class="collapsible-content text-collapsed" id="${details.id || 'active-discipline-details'}">
+                                ${details.fullHtml}
+                            </div>
+                            <button type="button" class="toggle-btn green-link" onclick="toggleText('${details.id || 'active-discipline-details'}', this)">Показать полностью</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-card" style="margin-top: 20px;">
+                    <button type="button" class="btn-cancel" onclick="openCancelModal(${regId})">Отменить запись</button>
+                </div>
+            `;
+        }
+
+        async function cancelBooking(registrationId) {
+            openCancelModal(registrationId);
+        }
+
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+
+
+</html>
